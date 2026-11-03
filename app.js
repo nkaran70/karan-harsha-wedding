@@ -236,29 +236,7 @@
         live.textContent = 'The invitation is open. Scroll to read.';
         hero.focus({preventScroll: true});
       }, lift() + OPEN_MS + 260);
-      later(nudge, lift() + 300 + 5600);   // the page settles 4.5 s after it opens (haveli drawn, washes in); give it a beat
     }, 220);
-  }
-
-  // One slow peek, just once: the page eases down a little and back so a guest sees there is more below.
-  // Any touch, wheel or key press hands control straight back to them.
-  let nudged = false;
-  function nudge() {
-    if (nudged || reduced() || !opened || document.hidden || scrollY > 4) return;
-    nudged = true;
-    const peek = Math.min(46, innerHeight * .055), dur = 2400, evs = ['touchstart', 'pointerdown', 'wheel', 'keydown'];
-    let t0 = 0, at = 0, stop = false;
-    const end = () => { stop = true; evs.forEach(e => removeEventListener(e, end)); };
-    evs.forEach(e => addEventListener(e, end, {passive: true}));
-    requestAnimationFrame(function step(t) {
-      if (stop) return;
-      if (!t0) t0 = t;
-      if (Math.abs(scrollY - at) > 2) return end();   // the guest scrolled on their own
-      const k = Math.min(1, (t - t0) / dur);
-      at = Math.round(peek * Math.pow(Math.sin(Math.PI * k), 2));
-      window.scrollTo({top: at, behavior: 'instant'});
-      if (k < 1) requestAnimationFrame(step); else end();
-    });
   }
 
   function closeDoors() {
