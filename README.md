@@ -29,6 +29,7 @@ https://your-site/?to=The%20Sharma%20Family
    - **Telugu touches:** a mango-leaf thoranam with rosettes and small bells drops in and settles. Strings of gold beads, pearls, jasmine buds and gilt flowers, each ending in a bell, fall on either side and keep swaying. A kalash (purna kumbham) crest sits above the names, which fade in over a gilt lotus divider. A muggulu (kolam) chain unrolls along the foot of the page.
    - **Marwari touch:** the golden Ananda Nilayam vimana of Tirumala, a gold etching made from a photograph of the shrine (`assets/vimana-gold.png`), is revealed from the base upward.
    - **Petals:** maroon and blush rose petals, jasmine and gold leaf fall.
+   - **Scroll cue:** once everything has settled, the page eases down about 45px and back, a single time, so a guest sees there is more below. A touch, scroll or key press cancels it, and it is skipped with reduced motion.
 3. **Scrolling.** Each section reveals as it arrives:
    - Two traditions (శుభ వివాహం / शुभ विवाह), inside a flowering arch hung with mogra strings.
    - The celebrations: a timeline with an embroidered haldi thali, sitar, baraat chhatri and kalash. A pearl travels down the thread as you scroll.
