@@ -115,15 +115,15 @@ window.Art = (() => {
     ${radial('e-my-d', [[0, '#f9cf55'], [.6, '#e3a223'], [1, '#a86a10']])}
     ${radial('e-mk', [[0, '#c4586d'], [.6, '#7f2439'], [1, '#4a1020']])}
     ${radial('e-jas', [[0, '#ffffff'], [.6, '#f8f1e3'], [1, '#d8cab0']], .4, .25)}
-    ${radial('e-goldr', [[0, '#fff1c2'], [.45, '#e1bd6c'], [1, '#8f6626']])}
+    ${radial('e-goldr', [[0, '#fff6d4'], [.45, '#ecca7a'], [1, '#a37632']])}
     ${radial('e-ruby', [[0, '#ff8f9f'], [.45, '#c4163f'], [1, '#6a0a22']])}
     ${radial('e-emerald', [[0, '#9ff0c2'], [.45, '#1f8a55'], [1, '#0b4a2c']])}
     ${radial('e-coconut', [[0, '#c8946a'], [.6, '#8a5a35'], [1, '#55341c']])}
     ${linear('e-leaf', [[0, '#a5bd8e'], [.5, '#6f8a5b'], [1, '#4a6540']])}
     ${linear('e-leaf2', [[0, '#c3d2a8'], [.55, '#8ea676'], [1, '#64804f']])}
     ${linear('e-mango', [[0, '#8fae6e'], [.5, '#5c7f45'], [1, '#3d5a2f']], 1, 0)}
-    ${linear('e-gold', [[0, '#94692c'], [.28, '#dcb86d'], [.48, '#fbe6ad'], [.7, '#c39847'], [1, '#86602a']])}
-    ${linear('e-goldh', [[0, '#a17834'], [.5, '#ecd08b'], [1, '#a17834']], 0, 1)}
+    ${linear('e-gold', [[0, '#a67a34'], [.28, '#e9c97c'], [.48, '#fff0c0'], [.7, '#d4aa55'], [1, '#987034']])}
+    ${linear('e-goldh', [[0, '#b38a3e'], [.5, '#f6de9c'], [1, '#b38a3e']], 0, 1)}
     ${linear('e-wall', [[0, '#fbf1ea'], [.6, '#f2e0d6'], [1, '#e6cdc0']], 0, 1)}
     ${linear('e-dome', [[0, '#fffaf4'], [.55, '#f4e4d9'], [1, '#dcc2b4']], 1, .3)}
     ${linear('e-sand', [[0, '#f7ddd2'], [.55, '#eec2b3'], [1, '#dda292']], 0, 1)}
@@ -131,8 +131,8 @@ window.Art = (() => {
     ${linear('e-maroon', [[0, '#a8384f'], [.5, '#7a1f36'], [1, '#4f0f22']], 0, 1)}
     ${linear('e-rosefill', [[0, '#f6c9d2'], [.6, '#dd8ea3'], [1, '#b85b76']], 0, 1)}
     ${linear('e-turmeric', [[0, '#ffe07a'], [1, '#e2a21c']], 0, 1)}
-    ${linear('f-foil', [[0, '#8a6428'], [.24, '#c79d4c'], [.44, '#f0d898'], [.6, '#d2ad5f'], [.8, '#a07633'], [1, '#c9a35a']])}
-    <linearGradient id="f-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="120" spreadMethod="reflect"><stop offset="0" stop-color="#8f672b"/><stop offset=".35" stop-color="#b58d45"/><stop offset=".55" stop-color="#cfab62"/><stop offset=".75" stop-color="#a07634"/><stop offset="1" stop-color="#8f672b"/></linearGradient>
+    ${linear('f-foil', [[0, '#9c7432'], [.24, '#d6ad58'], [.44, '#fbe6ad'], [.6, '#e0bc6c'], [.8, '#b2873d'], [1, '#d8b266']])}
+    <linearGradient id="f-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="120" spreadMethod="reflect"><stop offset="0" stop-color="#a1773a"/><stop offset=".35" stop-color="#c69c50"/><stop offset=".55" stop-color="#ddb96e"/><stop offset=".75" stop-color="#a07634"/><stop offset="1" stop-color="#8f672b"/></linearGradient>
     <linearGradient id="f-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="0"><stop offset="0" stop-color="#a8803e" stop-opacity="0"/><stop offset=".4" stop-color="#a8803e"/><stop offset=".6" stop-color="#a8803e"/><stop offset="1" stop-color="#a8803e" stop-opacity="0"/></linearGradient>
     <filter id="f-press" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation=".45"/><feOffset dy=".7" result="o"/><feFlood flood-color="#5a3d14" flood-opacity=".32"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <pattern id="e-satin" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><rect width=".5" height="1.5" fill="#fff" fill-opacity=".4"/></pattern>
@@ -198,7 +198,7 @@ window.Art = (() => {
         One material throughout: foil-gilt fills with a dark gold edge, fine gilt line drawing,
         and only small maroon accents. Telugu touches (mango-leaf thoranam, jasmine, kalash,
         muggulu) and a Marwari one (the golden Tirumala vimana) are kept quiet. */
-  const GILT = '#7d5a22';
+  const GILT = '#8c6628';
   const gilt = (w = .45) => `fill="url(#f-foil)" stroke="${GILT}" stroke-width="${w}"`;
   const pressed = body => `<g filter="url(#f-press)">${body}</g>`;
   // A mango leaf hanging tip-down from its stem at (x, y); rotate to point it elsewhere.
