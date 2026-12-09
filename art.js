@@ -237,13 +237,13 @@ window.Art = (() => {
   /* ── A hanging string of gold beads, pearls, jasmine buds and the odd ruby, ending in a bell ── */
   function haar(len, seed) {
     const r = rng(seed);
-    let s = `<path d="M0 0V${len - 14}" stroke="#c4a66a" stroke-width=".5"/>`;
+    let s = `<path d="M0 0V${len - 14}" stroke="#a47a32" stroke-width=".9"/>`;
     let y = 3 + r() * 3, k = 0;
     while (y < len - 26) {
-      s += `<circle cy="${n(y)}" r="1.5" ${gilt(.25)}/>`;
+      s += `<circle cy="${n(y)}" r="2" ${gilt(.35)}/>`;
       y += 4.4;
-      if (k % 6 === 5) { s += rosette(0, y + 3.6, 4.2); y += 9; }
-      else if (k % 2) { s += `<ellipse cy="${n(y + 3)}" rx="2" ry="3.8" fill="url(#e-jas)" stroke="#d6c8ac" stroke-width=".25"/>`; y += 6.8; }
+      if (k % 4 === 3) { s += rosette(0, y + 3.6, 4.8); y += 10; }
+      else if (k % 2) { s += `<ellipse cy="${n(y + 3)}" rx="2.5" ry="3.8" ${gilt(.35)}/><path d="M-.8 ${n(y + 1)}V${n(y + 4)}" stroke="#ffe9ad" stroke-width=".65"/>`; y += 7.4; }
       else { s += pearl(0, y + 2.1, 2.5); y += 5.2; }
       k++;
     }

@@ -228,11 +228,12 @@
       doors.classList.add('open');
       anims = curtainAnims();
       later(() => { invite.classList.add('opened'); setBars(false); }, lift() + 300);
-      later(() => petals.burst(54, 1800), lift() + 650);
+      later(() => petals.burst(162, 2400), lift() + 650);
       later(() => {
         doors.hidden = true;
         root.classList.remove('locked');
         busy = false;
+        scrollPacing.start();
         live.textContent = 'The invitation is open. Scroll to read.';
         hero.focus({preventScroll: true});
       }, lift() + OPEN_MS + 260);
@@ -242,6 +243,7 @@
   function closeDoors() {
     if (!opened || busy) return;
     busy = true;
+    scrollPacing.stop();
     window.scrollTo({top: 0, behavior: reduced() ? 'auto' : 'smooth'});
     later(() => {
       root.classList.add('locked');
@@ -310,6 +312,78 @@
     Array.from(group.children).filter(c => c.matches('.reveal, .bloom')).forEach((c, i) => c.style.setProperty('--rd', `${Math.min(i, 6) * .12}s`));
   });
   observeAll();
+
+  /* ── Weighted scrolling: continuous movement with a soft, slower response. ── */
+  const scrollPacing = (() => {
+    let active = false, frame = 0, target = 0, previous = 0;
+    let touchY = null, touchTime = 0, velocity = 0;
+    const maximum = () => Math.max(0, root.scrollHeight - innerHeight);
+    const enabled = event => active && !busy && !reduced() &&
+      !document.querySelector('dialog[open]') &&
+      !event.target?.closest?.('input, textarea, select, [contenteditable="true"]');
+    function animate(now) {
+      const dt = Math.min(32, previous ? now - previous : 16);
+      previous = now;
+      target = clamp(target, 0, maximum());
+      const distance = target - scrollY;
+      // Ease toward the destination, limiting speed rather than stopping at scenes.
+      const step = clamp(distance * (1 - Math.exp(-dt / 110)), -dt * .75, dt * .75);
+      window.scrollTo({top: Math.abs(distance) < .8 ? target : scrollY + step, behavior: 'instant'});
+      if (Math.abs(target - scrollY) > .8) frame = requestAnimationFrame(animate);
+      else { frame = 0; previous = 0; }
+    }
+    function move(delta) {
+      if (!frame) target = scrollY;
+      // Avoid building up a long queue after a vigorous wheel or swipe gesture.
+      target = clamp(target + delta, Math.max(0, scrollY - innerHeight * .65), Math.min(maximum(), scrollY + innerHeight * .65));
+      if (!frame && Math.abs(target - scrollY) > .8) frame = requestAnimationFrame(animate);
+    }
+    function settle() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previous = 0;
+      target = scrollY;
+    }
+    addEventListener('wheel', event => {
+      if (!enabled(event) || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? innerHeight : 1;
+      move(event.deltaY * unit * .48);
+    }, {passive: false});
+    addEventListener('touchstart', event => {
+      touchY = null;
+      if (!enabled(event) || event.touches.length !== 1) return;
+      settle();
+      touchY = event.touches[0].clientY;
+      touchTime = performance.now();
+      velocity = 0;
+    }, {passive: true});
+    addEventListener('touchmove', event => {
+      if (!enabled(event) || event.touches.length !== 1 || touchY === null) { touchY = null; settle(); return; }
+      const nextY = event.touches[0].clientY, now = performance.now();
+      const delta = (touchY - nextY) * .58;
+      event.preventDefault();
+      velocity = delta / Math.max(8, now - touchTime);
+      move(delta);
+      touchY = nextY;
+      touchTime = now;
+    }, {passive: false});
+    addEventListener('touchend', event => {
+      if (touchY !== null && enabled(event) && performance.now() - touchTime < 90) move(clamp(velocity * 90, -innerHeight * .22, innerHeight * .22));
+      touchY = null;
+    }, {passive: true});
+    addEventListener('touchcancel', () => { touchY = null; settle(); }, {passive: true});
+    // Scrollbar dragging and keyboard navigation stay directly under guest control.
+    addEventListener('pointerdown', event => { if (event.pointerType !== 'touch') settle(); }, {passive: true});
+    addEventListener('keydown', event => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) settle();
+    });
+    reducedQuery.addEventListener('change', settle);
+    return {
+      start() { settle(); active = true; },
+      stop() { active = false; touchY = null; settle(); }
+    };
+  })();
 
   /* ── Timeline: a pearl slides down the thread with the scroll ── */
   const timeline = $('#timeline');
