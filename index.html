@@ -17,7 +17,7 @@
   <link rel="preload" href="assets/sangeet-couple.webp?v=1" as="image">
   <link rel="preload" href="assets/wedding-pheras.webp?v=1" as="image">
   <link rel="preload" href="assets/baraat-scene.webp?v=1" as="image">
-  <link rel="stylesheet" href="styles.css?v=3.17">
+  <link rel="stylesheet" href="styles.css?v=3.20">
   <script>
     // Three rendering tiers of one design. top = as designed; mid and base swap only the costliest effects
     // for cheap equivalents (see .t-mid / .t-base in styles.css). ?tier=top|mid|base forces one.
@@ -37,9 +37,9 @@
       document.head.appendChild(l);
     })();
   </script>
-  <script src="art.js?v=3.17" defer></script>
-  <script src="app.js?v=3.17" defer></script>
-  <script src="rsvp.js?v=3.17" defer></script>
+  <script src="art.js?v=3.20" defer></script>
+  <script src="app.js?v=3.20" defer></script>
+  <script src="rsvp.js?v=3.20" defer></script>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs id="art-defs"></defs></svg>
@@ -181,6 +181,7 @@
 </div>
 
 <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+<div class="scroll-hint" id="scroll-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v15.5M6 13.5l6 6 6-6"/></svg></div>
 <button class="music" id="music" type="button" aria-label="Play music" aria-pressed="false">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.6h3.4L12 5.6v12.8l-4.6-4H4z"/><path class="wave w1" d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path class="wave w2" d="M17.9 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="mute" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/></svg>
 </button>
@@ -200,16 +201,21 @@
 <dialog class="sheet" id="rsvp-dialog" aria-labelledby="rsvp-title">
   <form method="dialog"><button class="sheet-x" aria-label="Close">&times;</button></form>
   <form id="rsvp-form" novalidate>
-    <h3 id="rsvp-title">We would love to have you</h3>
-    <p>Let us know you are joining us.</p>
+    <h3 id="rsvp-title">Will you join us?</h3>
+    <p>We would love to celebrate with you.</p>
     <label>Your name<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
-    <fieldset class="party"><legend>Who is coming?</legend>
+    <fieldset class="party attend"><legend>Can you attend?</legend>
+      <label><input type="radio" name="attend" value="yes"><span>Yes, I&rsquo;ll be there</span></label>
+      <label><input type="radio" name="attend" value="no"><span>Sorry, can&rsquo;t make it</span></label>
+    </fieldset>
+    <fieldset class="party who" hidden><legend>Who is coming?</legend>
       <label><input type="radio" name="party" value="Family"><span>Family</span></label>
       <label><input type="radio" name="party" value="Couple"><span>Couple</span></label>
     </fieldset>
+    <label class="note">Comments or questions <em>(optional)</em><textarea name="comments" rows="3" maxlength="500"></textarea></label>
     <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="rsvp-err" role="alert" hidden></p>
-    <button class="sheet-go" type="submit">Confirm</button>
+    <button class="sheet-go" type="submit">Send</button>
   </form>
   <div class="rsvp-done" hidden>
     <h3>See you there!</h3>

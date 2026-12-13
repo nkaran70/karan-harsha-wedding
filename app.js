@@ -226,6 +226,27 @@
     return {start: tryPlay};
   })();
 
+  /* ── Scroll hint: a gold arrow at the bottom left, after the opening, until the guest starts to scroll ── */
+  const scrollHint = (() => {
+    const el = $('#scroll-hint');
+    let timer = 0;
+    const onScroll = () => { if (scrollY > 40) hide(); };
+    function show() {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (scrollY > 40) return;
+        el.classList.add('on');
+        addEventListener('scroll', onScroll, {passive: true});
+      }, reduced() ? 0 : 1600);
+    }
+    function hide() {
+      clearTimeout(timer);
+      el.classList.remove('on');
+      removeEventListener('scroll', onScroll);
+    }
+    return {show, hide};
+  })();
+
   /* ── Opening and closing ── */
   let opened = false;
   let busy = false;
@@ -254,6 +275,7 @@
         busy = false;
         scrollPacing.start();
         live.textContent = 'The invitation is open. Scroll to read.';
+        scrollHint.show();
         hero.focus({preventScroll: true});
       }, OPEN_MS + 200);
     }, 220);
@@ -263,6 +285,7 @@
     if (!opened || busy) return;
     busy = true;
     showered.clear();
+    scrollHint.hide();
     scrollPacing.stop();
     stopCurtains();
     doors.hidden = false;

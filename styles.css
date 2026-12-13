@@ -418,3 +418,20 @@ img.art{filter:brightness(1.07) saturate(1.08)}
 /* ─── Entrance on phones: always the full width of the screen (no velvet slivers at the sides) ─── */
 @media (max-width:700px){.gate{width:100%}}
 .gate-white{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(120% 80% at 50% 28%,#fffdf9,#fbf4ea 70%,#f6ecdf)}
+
+/* ─── RSVP: attending choice, the comments box ─── */
+.party[hidden]{display:none}
+.attend span{font-size:clamp(13px,3.75vw,15.5px);letter-spacing:0;line-height:1.2;padding:0 6px;text-align:center;white-space:nowrap}
+.sheet label em{font-style:italic;font-weight:500;letter-spacing:.04em;text-transform:none}
+.sheet textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid rgba(94,19,40,.35);border-radius:8px;background:rgba(255,252,248,.8);font:500 17px/1.35 var(--serif);color:var(--ink);letter-spacing:0;text-transform:none;resize:vertical;min-height:72px}
+.sheet textarea:focus{outline:2px solid rgba(179,24,47,.5);outline-offset:1px}
+
+/* ─── Scroll hint: mirrors the speaker, bottom left of the card ─── */
+.scroll-hint{position:fixed;z-index:115;left:max(10px,calc(50vw - var(--col) / 2 + 10px));bottom:calc(env(safe-area-inset-bottom) + 12px);width:44px;height:44px;display:grid;place-items:center;pointer-events:none;
+  color:#c9a050;filter:drop-shadow(0 1px 1.5px rgba(40,8,16,.65)) drop-shadow(0 0 6px rgba(40,8,16,.25));opacity:0;transition:opacity .7s ease}
+.scroll-hint.on{opacity:1}
+.scroll-hint svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scroll-hint.on svg{animation:hint-bob 1.8s ease-in-out infinite}
+@keyframes hint-bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.page-hidden .scroll-hint svg{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.scroll-hint.on svg{animation:none}}
