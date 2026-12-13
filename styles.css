@@ -400,4 +400,17 @@ img.art{filter:brightness(1.07) saturate(1.08)}
 .hero .muggulu,.bloom,.drop-in,.medal-ring{will-change:transform}
 @media (prefers-reduced-motion:reduce){.js .bloom-arch.wiped .wipe,.js .bloom-arch.wiped .wipe img{transform:none}}
 
-.art-credit{margin-top:22px;font:italic 500 13px/1.4 var(--serif);letter-spacing:.02em;color:var(--ink-faint);opacity:.85}
+
+/* ─── Music: a small speaker at the bottom right of the card ─── */
+.music{position:fixed;z-index:120;right:max(10px,calc(50vw - var(--col) / 2 + 10px));bottom:calc(env(safe-area-inset-bottom) + 12px);width:44px;height:44px;display:grid;place-items:center;
+  color:#c9a050;filter:drop-shadow(0 1px 1.5px rgba(40,8,16,.65)) drop-shadow(0 0 6px rgba(40,8,16,.25));transition:transform .2s ease}
+.music:active{transform:scale(.92)}
+.music svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.music .spk{fill:currentColor;stroke-width:1.2}
+.music .wave{display:none}
+.music.on .wave{display:inline;animation:music-wave 1.6s ease-in-out infinite}
+.music.on .w2{animation-delay:.25s}
+.music.on .mute{display:none}
+@keyframes music-wave{0%,100%{opacity:.35}50%{opacity:1}}
+.page-hidden .music .wave{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.music.on .wave{animation:none}}

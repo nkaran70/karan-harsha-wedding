@@ -161,6 +161,63 @@
     resizeTimer = setTimeout(() => { if (!busy) placeOrigins(); }, 150);
   });
 
+  /* ── Music: a bansuri cover of "Perfect". It plays by itself where the browser allows; otherwise it begins with
+        the guest's first touch anywhere (phones and most browsers hold sound until then). The speaker mutes it
+        for the rest of the visit. ── */
+  const music = (() => {
+    const btn = $('#music');
+    const audio = new Audio();
+    audio.src = 'assets/music.m4a?v=1';
+    audio.loop = true;
+    audio.preload = 'none';
+    let on = false, muted = false, fadeRaf = 0, trying = false;
+    const show = v => {
+      btn.classList.toggle('on', v);
+      btn.setAttribute('aria-pressed', String(v));
+      btn.setAttribute('aria-label', v ? 'Mute music' : 'Play music');
+    };
+    // Volume fades (iPhones ignore volume and simply play or pause).
+    function fade(to, ms, done) {
+      cancelAnimationFrame(fadeRaf);
+      const from = audio.volume, t0 = performance.now();
+      const step = t => {
+        const k = Math.min(1, (t - t0) / ms);
+        audio.volume = from + (to - from) * k * k * (3 - 2 * k);
+        if (k < 1) fadeRaf = requestAnimationFrame(step); else if (done) done();
+      };
+      fadeRaf = requestAnimationFrame(step);
+    }
+    function play() {
+      if (on || trying) return;
+      trying = true;
+      audio.volume = 0;
+      const p = audio.play();
+      const ok = () => { trying = false; on = true; show(true); fade(.75, 2400); unlisten(); };
+      const no = () => { trying = false; };
+      if (p && p.then) p.then(ok, no); else ok();
+    }
+    function stop() {
+      on = false; show(false);
+      fade(0, 450, () => { if (!on) audio.pause(); });
+    }
+    // The first touch, click or key anywhere is enough for the browser to allow sound.
+    const gestures = ['pointerup', 'touchend', 'click', 'keydown'];
+    const unlock = e => { if (!muted && !(e.target.closest && e.target.closest('#music'))) play(); };
+    const unlisten = () => gestures.forEach(g => document.removeEventListener(g, unlock, true));
+    gestures.forEach(g => document.addEventListener(g, unlock, true));
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (on) { muted = true; stop(); } else { muted = false; play(); }
+    });
+    // Try straight away once the entrance has loaded, where the browser permits sound without a touch.
+    if (document.readyState === 'complete') play(); else addEventListener('load', () => { if (!muted) play(); }, {once: true});
+    document.addEventListener('visibilitychange', () => {
+      if (!on) return;
+      if (document.hidden) audio.pause(); else audio.play().catch(() => {});
+    });
+    return {start() { if (!muted) play(); }};
+  })();
+
   /* ── Opening and closing ── */
   let opened = false;
   let busy = false;
@@ -170,6 +227,7 @@
 
   function openDoors() {
     if (opened || busy) return;
+    music.start();   // inside the tap itself: browsers only let sound begin from a guest's gesture
     opened = true;
     busy = true;
     stopCurtains();

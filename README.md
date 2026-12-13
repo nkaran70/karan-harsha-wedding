@@ -40,7 +40,7 @@ The page sorts devices into three rendering tiers (see the script in `index.html
 
 ## Credits
 
-The wedding illustration is by @mallikainvitestudio, credited on the page. The entrance painting and the other event illustrations come from friends of the couple. The fonts are Cormorant Garamond, Pinyon Script, and Tiro Telugu / Tiro Devanagari (subset to the two greetings), all under the SIL Open Font License.
+The entrance painting and the event illustrations come from friends of the couple; the music is a bansuri cover of "Perfect", used with clearance. The fonts are Cormorant Garamond, Pinyon Script, and Tiro Telugu / Tiro Devanagari (subset to the two greetings), all under the SIL Open Font License.
 
 The earlier curtain version is in the git history (commit `6ec929e`).
 
