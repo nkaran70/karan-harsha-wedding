@@ -1,6 +1,6 @@
 # Karan & Harsha · Wedding invitation
 
-A mobile-first, regal Indian wedding invitation for **24–25 February 2027**. Plain HTML, CSS and JavaScript with no build step. The whole folder is 364 KB.
+A mobile-first Indian wedding invitation for **24–25 February 2027**. Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves this folder as it is.
 
 ## Preview
 
@@ -8,54 +8,42 @@ A mobile-first, regal Indian wedding invitation for **24–25 February 2027**. P
 python3 -m http.server 8001
 ```
 
-Then open http://localhost:8001. To deploy, serve this folder as a static site.
-
-### Personalised links
-
-Add `?to=` to address each guest. The name appears on a satin sash across the curtains:
-
-```
-https://your-site/?to=The%20Sharma%20Family
-```
+Then open http://localhost:8001.
 
 ## The experience
 
-1. **The curtains.**
-   - **Look:** maroon velvet hanging in pleats from a gilt rod on rings, with a small scattered gold buti and a single gold edging down each leading edge. A pearl-ringed monogram (K & H) sits across the seam.
-   - **Build:** each pleat is a separate strip (built in `app.js`), shaded as a rounded fold. The strips sway very slightly.
-   - **Opening:** on tap, the monogram badge presses in, springs up off the fabric in a warm glow, and floats upward as it fades. The drape then gathers into tight folds at each side, with the hem trailing behind the rod, and the gathered folds slide off the screen. Closing plays this in reverse, and the badge fades back in as the curtains meet.
-2. **Behind the curtains: the opening page.**
-   - **Look:** a single regal look, gold leaf on ivory cotton paper with small maroon accents, inside a fine double gilt rule.
-   - **Telugu touches:** a mango-leaf thoranam with rosettes and small bells drops in and settles. Strings of gold beads, pearls, jasmine buds and gilt flowers, each ending in a bell, fall on either side and keep swaying. A kalash (purna kumbham) crest sits above the names, which fade in over a gilt lotus divider. A muggulu (kolam) chain unrolls along the foot of the page.
-   - **Marwari touch:** the golden Ananda Nilayam vimana of Tirumala, a gold etching made from a photograph of the shrine (`assets/vimana-gold.png`), is revealed from the base upward.
-   - **Petals:** maroon and blush rose petals, jasmine and gold leaf fall.
-3. **Scrolling.** Each section reveals as it arrives:
-   - Two traditions (శుభ వివాహం / शुभ विवाह), inside a flowering arch hung with mogra strings.
-   - The celebrations: a timeline with an embroidered haldi thali, sitar, baraat chhatri and kalash. A pearl travels down the thread as you scroll.
-   - The venue (Dhawan Celebrations, Gorewada, Nagpur), inside a gold zari jharokha frame that stitches itself on, with three buttons: Save the dates (Apple/Outlook or Google), Get directions (Google Maps) and We’ll be there (an RSVP asking for a name and Family or Couple; see `rsvp-setup.md`).
-   - A countdown in pearl medallions above a kundan-and-pearl necklace.
-   - Blessings, inside a zari frame.
-   - The closing, with a "close the curtains & open again" button.
+1. **The entrance.**
+   - **Look:** a carved arch and a rose-draped glass pavilion (`assets/entrance.webp`). The couple walks up the steps into the pavilion, and the HK seal sits at the top, framed by two crescents of roses.
+   - **Opening:** tapping makes the seal pop, then the view dives into it. Its white melts into the invitation. "Return to the entrance", at the end of the page, plays this in reverse.
+2. **The opening page.**
+   - **Look:** gold leaf on cotton paper.
+   - **Arrivals:** a mango-leaf thoranam drops in, and strings of beads and bells fall and sway. The Balaji symbols and names fade in, and the gold Tirumala vimana rises. Petals fall.
+3. **Scrolling.** Each section reveals as it arrives.
+   - **Two traditions:** inside a flowering arch, with camels walking in.
+   - **The celebrations:** a timeline with a pearl that travels down the thread. Each event has its own illustration in a gilt roundel; the Haldi, Sangeet and wedding couples, and the Baraat horse's hooves, step out past the ring.
+   - **The venue:** on a velvet panel, with Save the dates, Get directions and We'll be there (the RSVP; see `rsvp-setup.md`).
+   - **The countdown,** the blessings, and a closing on velvet.
 
-All of the artwork is drawn in code (`art.js`). The opening page uses gilt fills and fine gold line drawing, with a soft pressed shadow. The sections below it still use the earlier embroidered style: french-knot marigolds, bullion-knot roses, satin-stitch leaves, strung pearls and kundan stones, lit by a shared SVG filter. The only image is the cotton-paper texture.
+Reduced-motion settings are respected. Without JavaScript the entrance is skipped and everything stays readable.
 
-Reduced-motion settings are respected. Without JavaScript the curtains are skipped and everything stays readable.
+## Smoothness
 
-## Content
-
-Names, ceremony times, traditions, dress code and the gift wording come from the original invitation. Venue and day-after details say "to follow".
+The page sorts devices into three rendering tiers (see the script in `index.html` and the `.t-mid` / `.t-base` rules in `styles.css`). A slow first few frames step a device down a tier. Reveals and the opening move only by transform and opacity. The embroidered pieces ship as images of their SVG drawing. Wheel and trackpad scroll natively; touch keeps a weighted feel.
 
 ## Files
 
 - `index.html`: content and structure
-- `styles.css`: linen, silk, layout and motion
-- `art.js`: the embroidery generator
-- `app.js`: curtains, reveals, timeline pearl, countdown, petals
+- `styles.css`: paper, velvet panels, layout and motion
+- `art.js`: the drawn artwork and the entrance layers
+- `app.js`: the entrance, reveals, timeline pearl, countdown and petals
+- `rsvp.js`: the RSVP pop-up and its queue
 
-The fonts are Cormorant Garamond, Pinyon Script, and Tiro Telugu / Tiro Devanagari (subset to the two greetings). All are under the SIL Open Font License.
+## Credits
 
-The earlier envelope-and-gatefold version is kept in `../karan-harsha-invitation-v6-envelope-draft/`.
+The wedding illustration is by @mallikainvitestudio, credited on the page. The entrance painting and the other event illustrations come from friends of the couple. The fonts are Cormorant Garamond, Pinyon Script, and Tiro Telugu / Tiro Devanagari (subset to the two greetings), all under the SIL Open Font License.
+
+The earlier curtain version is in the git history (commit `6ec929e`).
 
 ## Still to check
 
-The visuals were checked in headless Chromium at 390×844 and 1440×900. It has not yet been tested on a real iPhone (Safari) or Android device. Check scroll smoothness and how smoothly the curtains gather there.
+Smoothness has been measured in headless Chrome with phone emulation and a slowed CPU, not on a real iPhone or Android phone.

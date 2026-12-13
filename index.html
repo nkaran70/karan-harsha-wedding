@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#5a1429">
+  <meta name="theme-color" content="#d9c09a">
   <meta name="description" content="Karan &amp; Harsha joyfully invite you to celebrate their wedding · 24 &amp; 25 February 2027.">
   <meta property="og:title" content="An invitation from Karan &amp; Harsha">
   <meta property="og:description" content="24 &amp; 25 February 2027 · Open your invitation">
@@ -12,7 +12,12 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/pinyon-script-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=66">
+    <link rel="preload" href="assets/entrance.webp?v=4" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/haldi-couple.webp?v=1" as="image">
+  <link rel="preload" href="assets/sangeet-couple.webp?v=1" as="image">
+  <link rel="preload" href="assets/wedding-pheras.webp?v=1" as="image">
+  <link rel="preload" href="assets/baraat-scene.webp?v=1" as="image">
+  <link rel="stylesheet" href="styles.css?v=3.12">
   <script>
     // Three rendering tiers of one design. top = as designed; mid and base swap only the costliest effects
     // for cheap equivalents (see .t-mid / .t-base in styles.css). ?tier=top|mid|base forces one.
@@ -28,13 +33,13 @@
       }
       document.documentElement.className = 'js locked curtained t-' + tier;
       var l = document.createElement('link');
-      l.rel = 'preload'; l.as = 'image'; l.href = tier === 'top' ? 'assets/cotton-paper.webp' : 'assets/paper-invite.webp';
+      l.rel = 'preload'; l.as = 'image'; l.href = 'assets/paper-invite.webp';
       document.head.appendChild(l);
     })();
   </script>
-  <script src="art.js?v=66" defer></script>
-  <script src="app.js?v=68" defer></script>
-  <script src="rsvp.js?v=56" defer></script>
+  <script src="art.js?v=3.12" defer></script>
+  <script src="app.js?v=3.12" defer></script>
+  <script src="rsvp.js?v=3.12" defer></script>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs id="art-defs"></defs></svg>
@@ -79,35 +84,42 @@
 
   <!-- ── Celebrations timeline: a pearl travels down the thread as you scroll ── -->
   <section class="sec celebrations" aria-labelledby="cel-title">
+    <div class="garland drop-in" data-art="garland" data-raw data-img="assets/art-garland.webp?v=1" data-pad="14,14,14,14,400" aria-hidden="true"></div>
+    <p class="script reveal">join us for</p>
     <h2 id="cel-title" class="reveal">The Celebrations</h2>
+    <div class="divider reveal" data-art="divider"></div>
     <p class="prose reveal">Two days of blessings, music and laughter, each moment woven into the garland of our story.</p>
     <ol class="timeline" id="timeline">
       <li class="tl-day reveal"><span>Wednesday</span>24 <em>February</em></li>
-      <li class="tl-item">
-        <div class="tl-icon bloom" data-art="iconHaldi"></div>
+      <li class="tl-item ev-haldi">
+        <div class="tl-icon bloom" data-art="sceneHaldiCouple"></div>
         <div class="tl-body reveal"><p class="tl-time"><time datetime="2027-02-24T11:00:00+05:30">11:00 AM</time></p><h3>Haldi</h3><p>A morning of sunshine, blessings and joy.</p></div>
       </li>
-      <li class="tl-item">
-        <div class="tl-icon bloom" data-art="iconSitar"></div>
+      <li class="tl-item ev-sangeet">
+        <div class="tl-icon bloom" data-art="sceneSangeetCouple"></div>
         <div class="tl-body reveal"><p class="tl-time"><time datetime="2027-02-24T20:00:00+05:30">8:00 PM</time></p><h3>Sangeet</h3><p>Music, dance and memories.</p></div>
       </li>
       <li class="tl-day reveal"><span>Thursday</span>25 <em>February</em></li>
-      <li class="tl-item">
-        <div class="tl-icon bloom" data-art="iconChhatri"></div>
+      <li class="tl-item ev-baraat">
+        <div class="tl-icon bloom" data-art="sceneBaraatScene"></div>
         <div class="tl-body reveal"><p class="tl-time"><time datetime="2027-02-25T09:00:00+05:30">9:00 AM</time></p><h3>Baraat</h3><p>A joyful arrival, surrounded by the people we love.</p></div>
       </li>
       <li class="tl-item muhurat">
-        <div class="tl-icon bloom" data-art="iconKalash"></div>
+        <div class="tl-icon bloom" data-art="sceneMuhuratCouple"></div>
         <div class="tl-body reveal"><p class="tl-time"><time datetime="2027-02-25T11:42:00+05:30">11:42 AM</time></p><h3>Wedding Muhurat</h3><p>Two families. One beautiful beginning.</p></div>
       </li>
       <li class="tl-pearl" aria-hidden="true"></li>
     </ol>
+    <p class="art-credit reveal">Wedding illustration by @mallikainvitestudio</p>
   </section>
 
   <!-- ── Venue, framed by a jharokha ── -->
-  <section class="sec venue" aria-labelledby="venue-title">
+  <section class="sec venue panel" aria-labelledby="venue-title">
+    <i class="panel-bg"></i><i class="edge edge-t"></i><i class="edge edge-b"></i>
+    <div class="twinkles" data-n="8" aria-hidden="true"></div>
+    <p class="script reveal">with joy, we invite you to</p>
     <div class="frame-wrap">
-      <div class="frame-art stitch-in" data-art="jharokha"></div>
+      <div class="frame-art stitch-in" data-art="jharokha" data-top="assets/art-jharokha-top.webp?v=1" data-pad="14,14,14,14,360"></div>
       <div class="frame-text">
         <p class="label reveal">Join us at</p>
         <h2 id="venue-title" class="reveal">Dhawan<br><em>Celebrations</em></h2>
@@ -123,25 +135,25 @@
 
   <!-- ── Countdown in pearl medallions ── -->
   <section class="sec countdown-sec" aria-labelledby="cd-title">
-    <div class="border-top unroll" data-art="vine" data-seed="47" data-img="assets/art-vine.webp?v=56" data-pad="14,0,14,0,430"></div>
+    <p class="script reveal">until we say forever</p>
     <h2 id="cd-title" class="reveal">Countdown</h2>
-    <p class="label reveal">Until we say forever</p>
+    <div class="divider reveal" data-art="divider"></div>
     <div class="medals" id="countdown" role="timer" aria-label="Time until the wedding muhurat">
-      <div class="medal bloom"><div class="medal-ring" data-art="medallionRing"></div><span id="cd-days">000</span><small>Days</small></div>
-      <div class="medal bloom"><div class="medal-ring" data-art="medallionRing"></div><span id="cd-hours">00</span><small>Hours</small></div>
-      <div class="medal bloom"><div class="medal-ring" data-art="medallionRing"></div><span id="cd-mins">00</span><small>Minutes</small></div>
-      <div class="medal bloom"><div class="medal-ring" data-art="medallionRing"></div><span id="cd-secs">00</span><small>Seconds</small></div>
+      <div class="medal big bloom"><div class="medal-ring" data-art="medallionRing" data-raw data-img="assets/art-medal.webp?v=1" data-pad="14,14,14,14,80"></div><span id="cd-days">000</span><small>Days</small></div>
+      <div class="medal bloom"><div class="medal-ring" data-art="medallionRing" data-raw data-img="assets/art-medal.webp?v=1" data-pad="14,14,14,14,80"></div><span id="cd-hours">00</span><small>Hours</small></div>
+      <div class="medal bloom"><div class="medal-ring" data-art="medallionRing" data-raw data-img="assets/art-medal.webp?v=1" data-pad="14,14,14,14,80"></div><span id="cd-mins">00</span><small>Minutes</small></div>
+      <div class="medal bloom"><div class="medal-ring" data-art="medallionRing" data-raw data-img="assets/art-medal.webp?v=1" data-pad="14,14,14,14,80"></div><span id="cd-secs">00</span><small>Seconds</small></div>
     </div>
     <p class="cd-date reveal">25 February 2027 · 11:42 AM IST</p>
-    <div class="necklace unroll" data-art="necklace" data-img="assets/art-necklace.webp?v=56" data-pad="14,14,14,14,394"></div>
+    <div class="necklace drop-in" data-art="necklace" data-img="assets/art-necklace.webp?v=56" data-pad="14,14,14,14,394"></div>
   </section>
 
   <!-- ── Blessings ── -->
   <section class="sec gifts" aria-labelledby="gift-title">
     <div class="frame-wrap gift-wrap">
-      <div class="frame-art stitch-in" data-art="giftFrame"></div>
+      <div class="frame-art stitch-in" data-art="giftFrame" data-top="assets/art-gift-top.webp?v=1" data-pad="14,14,14,14,360"></div>
       <div class="frame-text">
-        <div class="lotus-mark bloom" data-art="lotus"></div>
+        <div class="lotus-mark bloom" data-art="lotus" data-raw data-img="assets/art-lotus.webp?v=1" data-pad="14,14,14,14,84"></div>
         <h2 id="gift-title" class="reveal">Blessings</h2>
         <p class="prose reveal">Your presence and blessings are the most wonderful gifts we could receive.</p>
       </div>
@@ -149,25 +161,23 @@
   </section>
 
   <!-- ── Closing ── -->
-  <section class="sec closing" aria-labelledby="close-title">
+  <section class="sec closing panel last" aria-labelledby="close-title">
+    <i class="panel-bg"></i><i class="edge edge-t"></i>
+    <div class="twinkles" data-n="10" aria-hidden="true"></div>
+    <p class="script reveal">until then</p>
     <h2 id="close-title" class="reveal">The loveliest gift<br>is <em>having you here.</em></h2>
     <p class="signoff reveal">With all our love,</p>
     <p class="signature reveal">Karan <span>&amp;</span> Harsha</p>
     <p class="label reveal">24 &amp; 25 February 2027</p>
-    <button class="replay reveal" id="replay" type="button">Close the curtains &amp; open again</button>
+    <button class="replay reveal" id="replay" type="button">Return to the entrance</button>
     <div class="closing-band" data-art="muggulu"></div>
   </section>
 </main>
 
-<!-- ── The curtains: velvet pleats on a gilt rod, held by a monogram badge that lifts away before they gather to the sides ── -->
+<!-- ── The entrance: a carved gold arch, a rose-draped pavilion and the seal; tap to walk through ── -->
 <div class="doors" id="doors">
-  <div class="wall"></div>
-  <div class="door door-l"></div>
-  <div class="door door-r"></div>
-  <div class="rod" id="rod"></div>
-  <div class="door-badge" id="badge"><i class="halo"></i><div class="seal"><img src="assets/seal-gold.png?v=56" alt="Harsha &amp; Karan, a celebration of love and friendship, 25 02 2027" width="540" height="562" style="width:92%;height:auto"></div></div>
-  <button class="door-btn" id="open-doors" type="button" aria-label="Open the invitation"><span class="ring"></span></button>
-  <p class="door-for" id="door-for" hidden></p>
+  <div class="gate" id="gate"></div>
+  <button class="door-btn" id="open-doors" type="button" aria-label="Open the invitation"></button>
   <p class="door-hint">Tap to open</p>
 </div>
 

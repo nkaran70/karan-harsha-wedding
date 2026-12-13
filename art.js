@@ -131,6 +131,35 @@ window.Art = (() => {
     ${linear('e-maroon', [[0, '#a8384f'], [.5, '#7a1f36'], [1, '#4f0f22']], 0, 1)}
     ${linear('e-rosefill', [[0, '#f6c9d2'], [.6, '#dd8ea3'], [1, '#b85b76']], 0, 1)}
     ${linear('e-turmeric', [[0, '#ffe07a'], [1, '#e2a21c']], 0, 1)}
+    ${linear('sc-haldi', [[0, '#fff6d2'], [.55, '#fde08a'], [1, '#f6bf45']], 0, 1)}
+    ${linear('sc-night', [[0, '#2c1546'], [.55, '#5d2162'], [1, '#93306a']], 0, 1)}
+    ${linear('sc-baraat', [[0, '#fff0e2'], [.6, '#fbd3c0'], [1, '#f3a892']], 0, 1)}
+    ${linear('sc-muhurat', [[0, '#8a2440'], [.6, '#641530'], [1, '#430b1e']], 0, 1)}
+    ${linear('sc-ele', [[0, '#c9bcc6'], [1, '#93849a']], 0, 1)}
+    <radialGradient id="sc-fire"><stop offset="0" stop-color="#ffd36a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb23c" stop-opacity="0"/></radialGradient>
+    <clipPath id="sc-clip"><circle r="45"/></clipPath>
+    <clipPath id="sc-pop"><path d="M-45 0A45 45 0 0 1 45 0V64H-45Z"/></clipPath>
+    <radialGradient id="sc-wed-soft" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fffbf4"/><stop offset=".62" stop-color="#fbeadb"/><stop offset="1" stop-color="#f1cdb4"/></radialGradient>
+    <radialGradient id="sc-sangeet-soft" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fffaf5"/><stop offset=".62" stop-color="#f9e6e2"/><stop offset="1" stop-color="#efc7c7"/></radialGradient>
+    <radialGradient id="sc-haldi-soft" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fffdf6"/><stop offset=".62" stop-color="#fdf0cc"/><stop offset="1" stop-color="#f8d98a"/></radialGradient>
+    <pattern id="g-damask" width="48" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e2cdb6" stroke-width=".8">${gDamask()}</g><g fill="#e8d6c2">${gDamaskDots()}</g></pattern>
+    <pattern id="g-damask-gold" width="48" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#b58f4c" stroke-width=".9" opacity=".55">${gDamask()}</g><g fill="#a8803e" opacity=".5">${gDamaskDots()}</g></pattern>
+    <linearGradient id="g-ivory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf7ef"/><stop offset=".55" stop-color="#faefe6"/><stop offset="1" stop-color="#f3dfd6"/></linearGradient>
+    <radialGradient id="g-light" gradientUnits="userSpaceOnUse" cx="200" cy="560" r="260"><stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd6a8"/><stop offset=".5" stop-color="#e2c48d"/><stop offset="1" stop-color="#d7b475"/></linearGradient>
+    <linearGradient id="g-band" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="300" spreadMethod="reflect"><stop offset="0" stop-color="#b58a3f"/><stop offset=".3" stop-color="#e9cd88"/><stop offset=".5" stop-color="#fbebbd"/><stop offset=".72" stop-color="#d9b56a"/><stop offset="1" stop-color="#a77d36"/></linearGradient>
+    <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8" stop-opacity=".92"/><stop offset=".5" stop-color="#f6ecdf" stop-opacity=".7"/><stop offset="1" stop-color="#e9dccb" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="g-banana" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f7a43"/><stop offset=".5" stop-color="#78a463"/><stop offset="1" stop-color="#3f6637"/></linearGradient>
+    <radialGradient id="g-wr" fx=".4" fy=".35"><stop offset="0" stop-color="#fffefa"/><stop offset=".6" stop-color="#f3ece0"/><stop offset="1" stop-color="#d6cab6"/></radialGradient>
+    <radialGradient id="g-pr" fx=".4" fy=".35"><stop offset="0" stop-color="#fbe3e8"/><stop offset=".6" stop-color="#eeb6c3"/><stop offset="1" stop-color="#c77d92"/></radialGradient>
+    <radialGradient id="g-glow" gradientUnits="userSpaceOnUse" cx="200" cy="236" r="130"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd58c" stop-opacity=".35"/><stop offset="1" stop-color="#ffd58c" stop-opacity="0"/></radialGradient>
+<radialGradient id="g-halo" gradientUnits="userSpaceOnUse" cx="474" cy="452" r="270"><stop offset="0" stop-color="#fbf3e8" stop-opacity=".9"/><stop offset=".64" stop-color="#fbf3e8" stop-opacity=".82"/><stop offset="1" stop-color="#fbf3e8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-glow-p" gradientUnits="userSpaceOnUse" cx="474" cy="452" r="270"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd58c" stop-opacity=".35"/><stop offset="1" stop-color="#ffd58c" stop-opacity="0"/></radialGradient>
+        <clipPath id="g-clip-l"><rect x="-50" y="-50" width="250" height="960"/></clipPath>
+    <clipPath id="g-clip-r"><rect x="200" y="-50" width="250" height="960"/></clipPath>
+    ${linear('v-flame', [[0, '#ee7f14'], [.5, '#ffc446'], [1, '#fff2b4']], 0, 1)}
+    ${linear('v-ivory', [[0, '#fffaf3'], [.5, '#f8eee3'], [1, '#f1e1d2']], 0, 1)}
+    <filter id="v-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
     ${linear('f-foil', [[0, '#9c7432'], [.24, '#d6ad58'], [.44, '#fbe6ad'], [.6, '#e0bc6c'], [.8, '#b2873d'], [1, '#d8b266']])}
     <linearGradient id="f-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="120" spreadMethod="reflect"><stop offset="0" stop-color="#a1773a"/><stop offset=".35" stop-color="#c69c50"/><stop offset=".55" stop-color="#ddb96e"/><stop offset=".75" stop-color="#a07634"/><stop offset="1" stop-color="#8f672b"/></linearGradient>
     <linearGradient id="f-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="0"><stop offset="0" stop-color="#a8803e" stop-opacity="0"/><stop offset=".4" stop-color="#a8803e"/><stop offset=".6" stop-color="#a8803e"/><stop offset="1" stop-color="#a8803e" stop-opacity="0"/></linearGradient>
@@ -164,6 +193,14 @@ window.Art = (() => {
     <g id="e-kundan-r"><rect x="-3.4" y="-4" width="6.8" height="8" rx="1.4" fill="url(#e-gold)"/><rect x="-2.2" y="-2.8" width="4.4" height="5.6" rx=".9" fill="url(#e-ruby)"/></g>
     <g id="e-kundan-e"><rect x="-3.4" y="-4" width="6.8" height="8" rx="1.4" fill="url(#e-gold)"/><rect x="-2.2" y="-2.8" width="4.4" height="5.6" rx=".9" fill="url(#e-emerald)"/></g>
     <g id="e-bell"><path d="M-3 0A3 3 0 0 1 3 0V1.4Q0 3.6-3 1.4Z" fill="url(#e-goldr)"/><circle cy="-3.4" r="1" fill="url(#e-goldr)"/><path d="M-1.8 1.2H1.8" stroke="#6b4a1c" stroke-width=".5"/></g>
+    ${rose('e-rose-w', ['#c9bba4', '#e4d9c6', '#f9f4ea'], 21)}
+    ${rose('e-rose-w2', ['#cfc2ad', '#ebe2d3', '#fffaf2'], 33)}
+    <linearGradient id="g-wp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dccfb9"/><stop offset=".55" stop-color="#f4eee3"/><stop offset="1" stop-color="#fffdf9"/></linearGradient>
+    <linearGradient id="g-wp2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2d8c6"/><stop offset=".6" stop-color="#f8f3ea"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <linearGradient id="g-pp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cf7f96"/><stop offset=".6" stop-color="#f0bccb"/><stop offset="1" stop-color="#fde6ec"/></linearGradient>
+    ${petalRose('g-wrose', 'g-wp', '#bfae94', '#e9dfcf', 0)}
+    ${petalRose('g-wrose2', 'g-wp2', '#c6b79f', '#efe7da', 30)}
+    ${petalRose('g-prose', 'g-pp', '#b4637b', '#e9a9ba', 12)}
     <g id="e-drop"><path d="M0-3.2C2 -0.6 2.4 1.4 0 3.4C-2.4 1.4-2 -0.6 0-3.2Z" fill="url(#e-pearl)"/></g>`;
 
   /* ── Strings of flowers: the building block for toran drops, ladis and curtains ── */
@@ -285,7 +322,7 @@ window.Art = (() => {
   /* ── The golden Ananda Nilayam vimana of Tirumala: a gold etching made from a photograph of the shrine
         (assets/vimana-gold.png). It is revealed from the base upward when the curtains open. ── */
   function temple() {
-    return '<img class="art palace-art" src="assets/vimana-gold.png?v=23" width="760" height="812" alt="The golden Ananda Nilayam vimana of Tirumala">';
+    return '<span class="wipe"><img class="art palace-art" src="assets/vimana-gold.png?v=23" width="760" height="812" alt="The golden Ananda Nilayam vimana of Tirumala"></span>';
   }
 
   /* ── The decorated camel (assets/camel-gold.png): gold linework on a faint wash, drawn facing left.
@@ -388,7 +425,10 @@ window.Art = (() => {
       use('e-rose-m', x, y, 1.45 * s, r() * 360) + use('e-mari-o', x - 10 * s, y + 6 * s, 1 * s, r() * 360) + use('e-mari-y', x + 10 * s, y + 6 * s, .95 * s) + use('e-jasmine', x + 3, y - 11 * s, 1 * s);
     clusters += cluster(22, 136, 1) + cluster(338, 136, 1) + cluster(22, B - 6, .9) + cluster(338, B - 6, .9) + cluster(180, 22, 1.1);
     swag(102, 74, 258, 74, 18, 4.6).forEach(([x, y]) => { pearls += pearl(x, y, 1.8); });
-    return svg('jharokha-art', `0 0 360 ${B + 12}`, lines + raised(leaves + pearls + clusters));
+    // Three stacked pictures (card, gold line, flowers), so stitching the line on never re-lights the embroidery.
+    const vb = `0 0 360 ${B + 12}`;
+    const card = `<path d="${outer}Z" fill="#12020a" opacity=".5" transform="translate(0 7)" filter="url(#v-soft)"/><path d="${outer}Z" fill="url(#v-ivory)"/>`;
+    return svg('jharokha-art art-card', vb, card) + svg('art-lines', vb, lines) + svg('art-top', vb, raised(leaves + pearls + clusters));
   }
 
   /* ── Curtain of hanging garlands (Dress code) ── */
@@ -545,8 +585,431 @@ window.Art = (() => {
       if (k % 3 === 0) s += use(k % 2 ? 'e-rose-b' : 'e-jasmine', x, y, .9, r() * 360);
     });
     [[x0, y0 + cut], [x0 + W, y0 + cut], [x0, y0 + H - cut], [x0 + W, y0 + H - cut]].forEach(([x, y]) => { s += use('e-rose-p', x, y, 1.3, r() * 360) + use('e-mari-y', x, y + (y < 200 ? 12 : -12), .9); });
-    return svg('gift-art', `0 0 360 ${H + 30}`, lines + raised(s));
+    return svg('gift-art art-lines', `0 0 360 ${H + 30}`, lines) + svg('art-top', `0 0 360 ${H + 30}`, raised(s));
   }
 
-  return {defs, thoranam, haar, crest, divider, corner, temple, camel, dunes, muggulu, vine, floralArch, jharokha, curtain, necklace, medallionRing, monogram, iconHaldi, iconSitar, iconChhatri, iconKalash, lotus, giftFrame};
+  /* ── V2 ── */
+  /* A marigold garland in four swags, a string of pearls behind it, mango leaves and a hanging string at each tie. */
+  function garland(seed = 91) {
+    const r = rng(seed), W = 400, posts = [0, 100, 200, 300, 400];
+    let pearls = '', flowers = '', leaves = '', drops = '', ties = '';
+    for (let i = 0; i < 4; i++) {
+      const x1 = posts[i], x2 = posts[i + 1];
+      swag(x1, 9, x2, 9, 22, 4.6).forEach(([x, y]) => { pearls += pearl(x, y, 1.45); });
+      swag(x1, 9, x2, 9, 13, 8.6, 6).forEach(([x, y], k) => { flowers += use(['e-mari-o', 'e-mari-y', 'e-mari-o2', 'e-mari-y2'][(k + i) % 4], x, y, .6, r() * 360); });
+    }
+    posts.forEach((x, i) => {
+      leaves += use('e-mango', x - 4, 9, .78, 204) + use('e-mango', x + 4, 9, .78, 156) + use('e-mango', x, 9, .9, 180);
+      if (i > 0 && i < 4) drops += strand(x, 16, i === 2 ? 44 : 34, r, {marigoldEvery: 4, roseChance: 0, scale: .7, end: 'bell'});
+      ties += use('e-rose-m', x, 9, 1.3, r() * 360) + use('e-jasmine', x - 9, 6, .8) + use('e-jasmine', x + 9, 6, .8);
+    });
+    return svg('garland-art', `0 0 ${W} 66`, raised(pearls + leaves + drops + flowers + ties));
+  }
+
+  /* A gilt diya; the flame is its own group so it can flicker. */
+  function diya() {
+    let s = `<path d="M-13.5 2C-12.6 10.4-6.4 14 0 14S12.6 10.4 13.5 2Q0 6-13.5 2Z" ${gilt()}/>`;
+    s += `<ellipse cy="2" rx="13.5" ry="2.7" fill="#6e4514" stroke="${GILT}" stroke-width=".45"/><ellipse cy="2.2" rx="10.5" ry="1.7" fill="#e8b24a" opacity=".55"/>`;
+    s += `<path d="M-9.6 8.2Q0 11.4 9.6 8.2" fill="none" stroke="${GILT}" stroke-width=".45"/>`;
+    [-6, -2, 2, 6].forEach(x => { s += `<circle cx="${x}" cy="${n(11.4 - Math.abs(x) * .22)}" r=".8" fill="url(#e-ruby)"/>`; });
+    s += `<path d="M-5 13.6L-6.4 16.4H6.4L5 13.6" ${gilt()}/>`;
+    s += `<g class="flame"><path d="M0-19C4.8-11.4 6-5.6 0-.4C-6-5.6-4.8-11.4 0-19Z" fill="url(#v-flame)"/><path d="M0-9.6C2.2-6.4 2.6-3.6 0-1.4C-2.6-3.6-2.2-6.4 0-9.6Z" fill="#fff8dc"/></g>`;
+    return svg('diya-art', '-16 -21 32 39', s);
+  }
+
+  /* ── Timeline scenes: a small painted roundel for each event, ringed in gilt and pearls ── */
+  const INK = '#7a5a26';
+  function scene(sky, body) {
+    let ring = '';
+    for (let i = 0; i < 30; i++) { const a = i / 30 * TAU; ring += pearl(Math.cos(a) * 48.6, Math.sin(a) * 48.6, 1.75); }
+    return svg('scene-art', '-51 -51 102 102',
+      `<circle r="45" fill="url(#${sky})"/><g clip-path="url(#sc-clip)">${body}</g>` +
+      `<circle r="45.3" fill="none" stroke="url(#f-foil)" stroke-width="2.4"/><circle r="44.1" fill="none" stroke="${GILT}" stroke-width=".35" opacity=".8"/>${ring}`);
+  }
+  const star = (x, y, s, fill = '#fbe6ad') => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-6Q.7-.7 6 0Q.7.7 0 6Q-.7.7-6 0Q-.7-.7 0-6Z" fill="${fill}"/>`;
+
+  /* A picture of the couple in a gilt-and-pearl roundel: the top stays inside the ring, the hem spills over
+     its lower edge. box = [x, y, width, height] in the roundel's units (radius 45). */
+  function photoScene(bg, extras, src, [x, y, w, h]) {
+    let ring = '';
+    for (let i = 0; i < 30; i++) { const a = i / 30 * TAU; ring += pearl(Math.cos(a) * 48.6, Math.sin(a) * 48.6, 1.75); }
+    return svg('scene-art', '-51 -51 102 102',
+      `<circle r="45" fill="url(#${bg})"/>${extras}` +
+      `<circle r="45.3" fill="none" stroke="url(#f-foil)" stroke-width="2.4"/><circle r="44.1" fill="none" stroke="${GILT}" stroke-width=".35" opacity=".8"/>${ring}` +
+      `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" clip-path="url(#sc-pop)" preserveAspectRatio="xMidYMid meet"/>`);
+  }
+
+  /* Wedding Muhurat: the couple walking together through falling rose petals (assets/wedding-pheras.webp,
+     illustration by @mallikainvitestudio, credited under the timeline) */
+  function sceneMuhuratCouple() {
+    let petals = '';
+    [[-35, -16, 22], [-31, 12, -30], [34, -12, 40], [33, 16, -15], [-20, -34, 70], [23, -33, -50]].forEach(([x, y, r]) => { petals += `<ellipse cx="${x}" cy="${y}" rx="1.3" ry="2.2" transform="rotate(${r} ${x} ${y})" fill="#c8243f" opacity=".75"/>`; });
+    return photoScene('sc-wed-soft', petals, 'assets/wedding-pheras.webp?v=1', [-30.5, -40, 61, 92]);
+  }
+
+  /* Baraat: the groom arriving on his decorated horse among dancing friends (assets/baraat-scene.webp).
+     A full painted scene: it fills the roundel, set a little low with the sky continued above the turban,
+     and the horse's hooves step out past the ring. */
+  function sceneBaraatScene() {
+    let ring = '';
+    for (let i = 0; i < 30; i++) { const a = i / 30 * TAU; ring += pearl(Math.cos(a) * 48.6, Math.sin(a) * 48.6, 1.75); }
+    return svg('scene-art', '-51 -51 102 102',
+      `<circle r="45" fill="#b3dbe2"/><image href="assets/baraat-scene.webp?v=1" x="-45" y="-41" width="90" height="90" clip-path="url(#sc-clip)" preserveAspectRatio="xMidYMid slice"/>` +
+      `<circle r="45.3" fill="none" stroke="url(#f-foil)" stroke-width="2.4"/><circle r="44.1" fill="none" stroke="${GILT}" stroke-width=".35" opacity=".8"/>${ring}` +
+      // the horse steps out: its lower legs (cut from the same picture, aligned to it) continue past the ring
+      `<ellipse cx="-4" cy="60.6" rx="20" ry="2.6" fill="#5a3a24" opacity=".2"/>` +
+      `<image href="assets/baraat-legs.png?v=1" x="-21.214" y="34.086" width="30.214" height="27.257"/>`);
+  }
+
+  /* Haldi: the couple on a marigold-and-jasmine jhula (assets/haldi-couple.webp) */
+  function sceneHaldiCouple() {
+    let confetti = '';
+    [[-34, -14, 'e-mo'], [-30, 10, 'e-my'], [34, -10, 'e-my'], [31, 14, 'e-mo'], [-22, -32, 'e-my'], [24, -30, 'e-mo']].forEach(([x, y, g]) => { confetti += `<circle cx="${x}" cy="${y}" r="1.6" fill="url(#${g})"/>`; });
+    return photoScene('sc-haldi-soft', confetti, 'assets/haldi-couple.webp?v=1', [-34, -31.5, 68, 82.2]);
+  }
+
+  /* Sangeet: the couple mid-twirl (assets/sangeet-couple.webp), under festoon lights and rising notes */
+  function sceneSangeetCouple() {
+    let lights = '';
+    swag(-45, -17, 45, -17, 5, 6.4, 3).forEach(([x, y], k) => { lights += `<circle cx="${n(x)}" cy="${n(y)}" r="1.3" fill="${['#e9b949', '#d4637f', '#f6dc8e'][k % 3]}"/>`; });
+    let s = `<path d="M-45-17Q0-7 45-17" fill="none" stroke="#c9a050" stroke-width=".35" opacity=".8"/>${lights}`;
+    s += star(-30, -29, .42, '#d4a24a') + star(31, -27, .5, '#d4a24a') + star(36, 4, .3, '#d4a24a') + star(-37, 6, .3, '#d4a24a');
+    const note = (x, y, sc, rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})" fill="#b8904a"><ellipse rx="2.7" ry="2" transform="rotate(-22)"/><path d="M2.4-.6V-11.5Q6.5-10.5 7.2-6" fill="none" stroke="#b8904a" stroke-width="1.15" stroke-linecap="round"/></g>`;
+    s += note(-31, 22, .8, -10) + note(31, 18, .65, 12);
+    return photoScene('sc-sangeet-soft', s, 'assets/sangeet-couple.webp?v=1', [-32, -39, 64.3, 94]);
+  }
+
+  /* Haldi: the morning sun rising behind a brass urli heaped with turmeric, marigolds either side */
+  function sceneHaldi() {
+    let s = '';
+    for (let i = 0; i < 13; i++) {
+      const a = -Math.PI + (i + .5) / 13 * Math.PI, long = i % 2 === 0, r0 = 23, r1 = long ? 40 : 33;
+      s += `<path d="M${n(Math.cos(a) * r0)} ${n(-6 + Math.sin(a) * r0)}L${n(Math.cos(a) * r1)} ${n(-6 + Math.sin(a) * r1)}" stroke="#eda01f" stroke-width="${long ? 1.5 : 1}" stroke-linecap="round" opacity=".85"/>`;
+    }
+    s += `<circle cy="-6" r="19" fill="url(#e-my)"/><circle cy="-6" r="19" fill="none" stroke="#e39a17" stroke-width=".6"/>`;
+    s += `<path d="M-50 10Q-24 3 0 8T50 9V50H-50Z" fill="#f9e2a6"/><path d="M-50 10Q-24 3 0 8T50 9" fill="none" stroke="#d9a53a" stroke-width=".6"/>`;
+    // the urli and its heap
+    s += `<path d="M-19 20Q-12 2 0 0Q12 2 19 20Q0 25-19 20Z" fill="url(#e-turmeric)" stroke="#c98810" stroke-width=".5"/>`;
+    [[-7, 12], [3, 7], [8, 15], [-2, 17], [-11, 18], [12, 19], [0, 3.6], [-4.6, 7.4]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r=".9" fill="#e58d12"/>`; });
+    s += `<path d="M-25 20C-24 33-13 37.5 0 37.500S24 33 25 20Q0 26-25 20Z" ${gilt(.5)}/>`;
+    s += `<path d="M-25 20Q0 26 25 20" fill="none" stroke="${INK}" stroke-width=".5"/><path d="M-21.5 27Q0 32.5 21.5 27" fill="none" stroke="${INK}" stroke-width=".45" opacity=".8"/>`;
+    [-12, -6, 0, 6, 12].forEach(x => { s += `<circle cx="${x}" cy="${n(31.6 - Math.abs(x) * .14)}" r="1" fill="url(#e-ruby)"/>`; });
+    s += `<path d="M-25 20q-4.5-.5-4.5 2.5t5 2.5M25 20q4.5-.5 4.5 2.5t-5 2.5" fill="none" stroke="url(#f-foil)" stroke-width="1.5"/>`;
+    s += `<path d="M-8 37L-10.5 41.5H10.5L8 37" ${gilt(.45)}/>`;
+    s += use('e-leaf-a', -30, 34, 1, -40) + use('e-leaf-b', 30, 34, 1, 40) + use('e-mari-o', -33, 36, .82) + use('e-mari-y', -24, 41, .6) + use('e-mari-y2', 33, 36, .82) + use('e-mari-o2', 24, 41, .6);
+    return scene('sc-haldi', s);
+  }
+
+  /* Sangeet: a crescent moon and stars, festoon lights, a pair of tabla and notes in the air */
+  function sceneSangeet() {
+    let s = `<path d="M-23-35a9.5 9.5 0 1 0 10.5 12.5a8 8 0 1 1-10.5-12.5Z" fill="#fbe6ad"/>`;
+    s += star(14, -30, .62) + star(27, -17, .42) + star(2, -18, .36) + star(-33, -10, .4) + star(34, -2, .3) + star(-8, -37, .3);
+    // festoon lights
+    swag(-45, -9, 45, -9, 6, 7.5, 4).forEach(([x, y], k) => { s += `<circle cx="${n(x)}" cy="${n(y)}" r="1.25" fill="${['#ffd36a', '#ff9fb8', '#fff3c4'][k % 3]}"/>`; });
+    s += `<path d="M-45-9Q0 3 45-9" fill="none" stroke="#e9c97c" stroke-width=".35" opacity=".7"/>`;
+    s += `<path d="M-50 33Q0 27 50 33V50H-50Z" fill="#3a1238" opacity=".65"/>`;
+    // bayan: the wide brass drum
+    s += `<path d="M-29 13C-30.5 28-25 37-15 37S.5 28-1 13Z" ${gilt(.5)}/>`;
+    [-24, -19.5, -15, -10.5, -6].forEach(x => { s += `<path d="M${x} 16Q${n(-15 + (x + 15) * 1.12)} 27 ${n(-15 + (x + 15) * .7)} 36" fill="none" stroke="${INK}" stroke-width=".45" opacity=".8"/>`; });
+    s += `<ellipse cx="-15" cy="13" rx="14" ry="4.6" fill="#fbf1e0" stroke="url(#f-foil)" stroke-width="1.3"/><ellipse cx="-13.5" cy="13.3" rx="5.6" ry="1.9" fill="#2a1218"/>`;
+    s += `<ellipse cx="-15" cy="37.5" rx="10.5" ry="2.8" fill="url(#e-ruby)" stroke="#e9c97c" stroke-width=".5"/>`;
+    // dayan: the taller wooden drum
+    s += `<path d="M5 8C3.5 20 5 34 8 36.5H24C27 34 28.5 20 27 8Z" fill="url(#e-maroon)" stroke="#e9c97c" stroke-width=".5"/>`;
+    [8.5, 12.5, 16, 19.5, 23.500].forEach(x => { s += `<path d="M${x} 11L${n(16 + (x - 16) * .82)} 35" stroke="#e9c97c" stroke-width=".5" opacity=".9"/>`; });
+    [10, 14, 18, 22].forEach(x => { s += `<rect x="${x - 1.2}" y="20" width="2.4" height="5" rx="1" fill="url(#f-foil)"/>`; });
+    s += `<ellipse cx="16" cy="8" rx="11" ry="3.7" fill="#fbf1e0" stroke="url(#f-foil)" stroke-width="1.3"/><ellipse cx="16" cy="8.2" rx="4.6" ry="1.6" fill="#2a1218"/>`;
+    s += `<ellipse cx="16" cy="37" rx="9.5" ry="2.6" fill="url(#e-ruby)" stroke="#e9c97c" stroke-width=".5"/>`;
+    // notes
+    const note = (x, y, sc, rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})" fill="#fbe6ad" stroke="#fbe6ad"><ellipse rx="2.7" ry="2" transform="rotate(-22)" stroke="none"/><path d="M2.4-.6V-11.5Q6.5-10.5 7.2-6" fill="none" stroke-width="1.15" stroke-linecap="round"/></g>`;
+    s += note(-3, -2, .95, -8) + note(33, 3, .7, 12) + note(-36, 6, .62, -14);
+    return scene('sc-night', s);
+  }
+
+  /* Baraat: a caparisoned elephant carrying the groom in a canopied howdah */
+  function sceneBaraat() {
+    const E = 'fill="url(#sc-ele)" stroke="#6c5c70" stroke-width=".55"';
+    let s = `<circle cx="-27" cy="-27" r="8" fill="#ffd98a" opacity=".8"/>`;
+    s += star(22, -33, .5, '#e3a63c') + star(33, -19, .34, '#e3a63c') + star(-6, -38, .3, '#e3a63c');
+    s += `<path d="M-50 34Q-10 29 50 33V50H-50Z" fill="#eec29f"/><path d="M-50 34Q-10 29 50 33" fill="none" stroke="#c98f5e" stroke-width=".5"/>`;
+    // far legs, tail, body, near legs
+    s += `<rect x="-15" y="16" width="8" height="18.5" rx="3" fill="#8d7e94" stroke="#6c5c70" stroke-width=".5"/><rect x="9" y="16" width="8" height="18.5" rx="3" fill="#8d7e94" stroke="#6c5c70" stroke-width=".5"/>`;
+    s += `<path d="M-27 3Q-33 10-31 19" fill="none" stroke="#6c5c70" stroke-width="1.4" stroke-linecap="round"/><path d="M-31 19l-1.6 3.4M-31 19l1 3.6" stroke="#6c5c70" stroke-width=".8" stroke-linecap="round"/>`;
+    s += `<ellipse cx="-5" cy="8" rx="23.5" ry="15.5" ${E}/>`;
+    s += `<rect x="-25" y="15" width="8.5" height="20.5" rx="3.2" ${E}/><rect x="1" y="15" width="8.5" height="20.5" rx="3.2" ${E}/>`;
+    [-25, 1].forEach(x => { s += `<path d="M${x + 1.400} 34.3h1.8M${x + 5.300} 34.3h1.8" stroke="#f6ead8" stroke-width="1.1" stroke-linecap="round"/>`; });
+    // head, trunk, tusk, ear, eye
+    s += `<path d="M30 7C36 12 35 22 31 26C28.5 29 32 32.5 35.5 29.5" fill="none" stroke="#6c5c70" stroke-width="6.6" stroke-linecap="round"/><path d="M30 7C36 12 35 22 31 26C28.5 29 32 32.5 35.5 29.5" fill="none" stroke="#b3a4b4" stroke-width="5.5" stroke-linecap="round"/>`;
+    s += `<circle cx="21" cy="1" r="12" ${E}/>`;
+    s += `<path d="M25 10Q31 15.5 35 11" fill="none" stroke="#6c5c70" stroke-width="2.8" stroke-linecap="round"/><path d="M25 10Q31 15.5 35 11" fill="none" stroke="#fff6e4" stroke-width="1.9" stroke-linecap="round"/>`;
+    s += `<path d="M15-8C5-11 2 5 11 13C17 10 19 0 15-8Z" fill="#d3c6cf" stroke="#6c5c70" stroke-width=".55"/>`;
+    s += `<circle cx="25" cy="-1.5" r="1.150" fill="#2a1a22"/>`;
+    // forehead ornament and anklets
+    s += `<path d="M19-11Q26-9 31-3Q26-3.5 24 1Q21-5 19-11Z" fill="url(#e-maroon)" stroke="url(#f-foil)" stroke-width=".8"/><circle cx="24.5" cy="-5" r="1" fill="url(#f-foil)"/>`;
+    [-25, 1].forEach(x => { s += `<path d="M${x} 29.5h8.5" stroke="url(#f-foil)" stroke-width="1.3"/>`; });
+    // jhool: the saddle cloth
+    s += `<path d="M-21-5Q-5-11 11-5L12.5 17Q-5 22-22.5 17Z" fill="url(#e-maroon)" stroke="url(#f-foil)" stroke-width="1.1"/>`;
+    s += `<path d="M-19-1.5Q-5-7 9-1.5M-20.5 12.5Q-5 17 10.5 12.5" fill="none" stroke="#e9c97c" stroke-width=".55"/>`;
+    [[-12, 3], [-5, 1.500], [2, 3], [-12, 9.500], [-5, 8], [2, 9.500]].forEach(([x, y]) => { s += `<path d="M${x} ${y - 2}l1.7 2-1.7 2-1.7-2Z" fill="#f3d78c"/>`; });
+    for (let x = -21; x <= 11; x += 4) s += `<circle cx="${x}" cy="${n(18.6 + (1 - Math.abs(x + 5) / 17) * 3.200)}" r="1.050" fill="url(#f-foil)"/>`;
+    // howdah, canopy and the groom
+    s += `<path d="M-16-15H6L4.5-7.5H-14.5Z" ${gilt(.45)}/><path d="M-13.5-15V-27M3.5-15V-27" stroke="url(#f-foil)" stroke-width="1.3"/>`;
+    s += `<circle cx="-5" cy="-19.5" r="3.2" fill="#f1cfae" stroke="#9c7350" stroke-width=".4"/><path d="M-8.6-20.5Q-5-27.5-1.4-20.5Q-5-22.5-8.6-20.5Z" fill="url(#e-ruby)"/><circle cx="-5" cy="-24.5" r=".9" fill="url(#f-foil)"/>`;
+    s += `<path d="M-8.5-15Q-5-18.5-1.5-15Z" fill="#fbf1e0" stroke="#9c7350" stroke-width=".35"/>`;
+    s += `<path d="M-18.5-27Q-5-44.5 8.5-27Z" fill="url(#e-maroon)" stroke="url(#f-foil)" stroke-width=".9"/><path d="M-5-36Q-9-31-10.5-27M-5-36Q-1-31 .5-27" fill="none" stroke="#e9c97c" stroke-width=".45"/>`;
+    for (let x = -17; x <= 7; x += 4) s += `<circle cx="${x}" cy="-25.8" r=".95" fill="url(#f-foil)"/>`;
+    s += `<circle cx="-5" cy="-38.5" r="1.7" fill="url(#f-foil)"/>`;
+    s += use('e-mari-o', -38, 38, .6) + use('e-mari-y', 39, 39, .55);
+    return scene('sc-baraat', s);
+  }
+
+  /* Muhurat: a gilt mandap hung with marigolds, the sacred fire burning at its centre */
+  function sceneMuhurat() {
+    let s = star(-30, -22, .42) + star(31, -25, .5) + star(-37, 2, .3) + star(38, 4, .3) + star(-17, -37, .3) + star(17, -38, .26);
+    let m = `<circle cy="16" r="24" fill="url(#sc-fire)"/>`;
+    // dome and roof
+    m += `<path d="M-21-15C-21-29-9-33 0-43C9-33 21-29 21-15Z" ${gilt(.5)}/><path d="M0-43V-15M-10.5-31.5Q-12-22-11.5-15M10.5-31.5Q12-22 11.5-15" fill="none" stroke="${INK}" stroke-width=".45" opacity=".8"/>`;
+    m += `<circle cy="-45.5" r="2.3" ${gilt(.4)}/><path d="M0-48V-52" stroke="url(#f-foil)" stroke-width="1.1"/>`;
+    [-30, 30].forEach(x => { m += `<path d="M${x - 6.500}-15Q${x}-27 ${x + 6.500}-15Z" ${gilt(.45)}/><circle cx="${x}" cy="-22.5" r="1.3" ${gilt(.3)}/>`; });
+    m += `<rect x="-38" y="-15" width="76" height="5.5" rx="1" ${gilt(.5)}/>`;
+    for (let x = -34; x <= 34; x += 6.800) m += `<path d="M${n(x - 3.400)}-9.5Q${n(x)}-4.5 ${n(x + 3.400)}-9.5Z" ${gilt(.35)}/>`;
+    // pillars
+    [-32, 32].forEach(x => {
+      m += `<rect x="${x - 3}" y="-8" width="6" height="40" ${gilt(.5)}/><rect x="${x - 4.500}" y="-9.5" width="9" height="3.2" rx=".8" ${gilt(.4)}/><rect x="${x - 4.500}" y="28.5" width="9" height="3.5" rx=".8" ${gilt(.4)}/>`;
+      m += `<path d="M${x - 3} 2h6M${x - 3} 12h6M${x - 3} 22h6" stroke="${INK}" stroke-width=".45" opacity=".8"/>`;
+    });
+    // marigold swags and hanging strings
+    swag(-29, -8, 0, -8, 7, 3.3, 1.600).concat(swag(0, -8, 29, -8, 7, 3.3, 1.600)).forEach(([x, y], k) => { m += `<circle cx="${n(x)}" cy="${n(y)}" r="1.9" fill="url(#${k % 2 ? 'e-my' : 'e-mo'})"/>`; });
+    [-14.5, 14.500].forEach(x => { for (let y = -1; y < 9; y += 3.300) m += `<circle cx="${x}" cy="${n(y + 2)}" r="1.350" fill="#fffaf0"/>`; });
+    for (let y = -6; y < 4; y += 3.300) m += `<circle cx="0" cy="${n(y)}" r="1.5" fill="url(#e-my)"/>`;
+    m += use('e-rose-p', 0, -8.5, .62);
+    // steps, the kund and the fire
+    m += `<rect x="-40" y="32" width="80" height="5" rx="1" ${gilt(.5)}/><rect x="-45" y="37" width="90" height="5" rx="1" ${gilt(.5)}/>`;
+    m += `<path d="M-8 16C-13 21-11.5 27-7 31H7C11.5 27 13 21 8 16C8.5 20 6 22 5 19C4 13 1 10 0 4C-1 10-4 13-5 19C-6 22-8.5 20-8 16Z" fill="url(#v-flame)"/>`;
+    m += `<path d="M0 14C3 19 4.5 23 2.5 29H-2.5C-4.5 23-3 19 0 14Z" fill="#fff6d0"/>`;
+    m += `<path d="M-11 32L-8.5 25H8.5L11 32Z" fill="#a8562a" stroke="#f3d78c" stroke-width=".6"/><path d="M-9.5 28.5H9.5" stroke="#f3d78c" stroke-width=".4"/>`;
+    s += `<g transform="translate(0 4) scale(.8)">${m}</g>`;
+    return scene('sc-muhurat', s);
+  }
+
+  /* ══ The entrance: a carved gold arch, a rose-draped pavilion and the seal ══
+        Drawn as stacked full-screen layers (same viewBox, same crop) so each can move on the compositor:
+        the arch halves part, the greenery slides away, the view travels through the pavilion. */
+  const GV = '0 0 400 860';
+  const layer = (cls, body) => `<svg class="gate-svg ${cls}" viewBox="${GV}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${body}</svg>`;
+  // A rose seen from above: five outer petals, four inner, a cupped spiral centre.
+  function petalRose(id, grad, edge, core, turn) {
+    const petal = 'M0 0C-5.4-1.6-6.6-8.2 0-10C6.6-8.2 5.4-1.6 0 0Z';
+    let s = `<g id="${id}"><g transform="rotate(${turn})">`;
+    for (let i = 0; i < 5; i++) s += `<path d="${petal}" transform="rotate(${i * 72})" fill="url(#${grad})" stroke="${edge}" stroke-width=".35"/>`;
+    for (let i = 0; i < 4; i++) s += `<path d="${petal}" transform="rotate(${i * 90 + 40}) scale(.66)" fill="url(#${grad})" stroke="${edge}" stroke-width=".45"/>`;
+    s += `<circle r="3.1" fill="${core}" stroke="${edge}" stroke-width=".35"/><path d="M.2-1.3A1.4 1.4 0 1 1-1.3.5M.4-2.6A2.6 2.6 0 0 1 2.2 1.5" fill="none" stroke="${edge}" stroke-width=".45" stroke-linecap="round"/>`;
+    return s + '</g></g>';
+  }
+  function gDamask() {
+    let d = '';
+    [[24, 0], [0, 16], [48, 16]].forEach(([c, ph]) => {
+      [1, -1].forEach(sg => {
+        let p = '';
+        for (let y = -2; y <= 66; y += 2) p += `${p ? 'L' : 'M'}${n(c + sg * 11 * Math.sin((y + ph) / 64 * TAU))} ${y}`;
+        d += `<path d="${p}"/>`;
+      });
+    });
+    return d;
+  }
+  function gDamaskDots() {
+    let s = '';
+    [[24, 16], [24, 48], [0, 0], [48, 0], [0, 32], [48, 32], [0, 64], [48, 64]].forEach(([x, y]) => {
+      for (let i = 0; i < 4; i++) s += `<ellipse cx="${x}" cy="${y - 2.4}" rx="1.1" ry="2" transform="rotate(${i * 90} ${x} ${y})"/>`;
+    });
+    return s;
+  }
+  // The arch opening: a pointed arch broken into cusped lobes.
+  function archOpening() {
+    const L = 46, R = 354, sp = 330, ap = 70, half = (R - L) / 2, cx = 200;
+    const curve = cubicPoly([L, sp], [L, sp - half * .62], [cx - half * .22, ap + half * .45], [cx, ap], 60)
+      .concat(cubicPoly([cx, ap], [cx + half * .22, ap + half * .45], [R, sp - half * .62], [R, sp], 60).slice(1));
+    const pts = [[L, sp]].concat(resample(curve, 1, 0).length ? (() => {
+      let total = 0; for (let i = 1; i < curve.length; i++) total += Math.hypot(curve[i][0] - curve[i - 1][0], curve[i][1] - curve[i - 1][1]);
+      return resample(curve, total / 13, total / 13).map(p => [p[0], p[1]]);
+    })() : []);
+    pts[pts.length - 1] = [R, sp];
+    let d = `M${L} 900V${sp}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dx = mx - cx, dy = my - (sp + 20), k = 13 / Math.hypot(dx, dy);
+      d += `Q${n(mx + dx * k)} ${n(my + dy * k)} ${n(x1)} ${n(y1)}`;
+    }
+    return {d: d + `V900Z`, curve, pts};
+  }
+  const gRosette = (x, y, r) => {
+    let s = `<g transform="translate(${n(x)} ${n(y)})">`;
+    for (let i = 0; i < 12; i++) s += `<ellipse cy="${n(-r * .62)}" rx="${n(r * .22)}" ry="${n(r * .42)}" transform="rotate(${i * 30})" ${gilt(.35)}/>`;
+    return s + `<circle r="${n(r * .36)}" ${gilt(.35)}/><circle r="${n(r * .18)}" fill="url(#e-ruby)"/></g>`;
+  };
+
+  function gateBg() {
+    return layer('g-bg', `<rect width="400" height="860" fill="url(#g-ivory)"/><rect width="400" height="860" fill="url(#g-damask)"/><rect width="400" height="860" fill="url(#g-light)"/>`);
+  }
+
+  function gateArch(side) {
+    const {d, curve} = archOpening();
+    let s = `<path d="M-60-60H460V920H-60Z${d}" fill="url(#g-panel)" fill-rule="evenodd"/>`;
+    s += `<path d="M-60-60H460V920H-60Z${d}" fill="url(#g-damask-gold)" fill-rule="evenodd"/>`;
+    // the carved band around the opening: stacked strokes give parallel mouldings either side of the edge
+    s += `<path d="${d}" fill="none" stroke="#8c6628" stroke-width="42"/><path d="${d}" fill="none" stroke="url(#g-band)" stroke-width="39"/>`;
+    s += `<path d="${d}" fill="none" stroke="#9c7434" stroke-width="28"/><path d="${d}" fill="none" stroke="url(#g-band)" stroke-width="26"/>`;
+    s += `<path d="${d}" fill="none" stroke="#9c7434" stroke-width="18" stroke-dasharray="1.4 3.2" opacity=".55"/>`;
+    s += `<path d="${d}" fill="none" stroke="#8c6628" stroke-width="7"/><path d="${d}" fill="none" stroke="#f6e2a8" stroke-width="5"/>`;
+    resample(curve, 10.5, 4).forEach(([x, y]) => { s += pearl(x, y, 1.75); });
+    s += `<path d="${d}" fill="none" stroke="#7a5620" stroke-width=".7" transform="translate(0 0)"/>`;
+    // ornament: rosettes in the spandrels, a crown at the apex, fine rules along the screen edges
+    s += gRosette(62, 104, 20) + gRosette(338, 104, 20) + gRosette(200, 34, 13);
+    [[22, 230], [378, 230], [22, 520], [378, 520]].forEach(([x, y]) => { s += gRosette(x, y, 9); });
+    s += `<rect x="9" y="9" width="382" height="842" fill="none" stroke="#8c6628" stroke-width=".9"/><rect x="14" y="14" width="372" height="832" fill="none" stroke="#8c6628" stroke-width=".45"/>`;
+    return layer(`g-arch g-arch-${side}`, `<g clip-path="url(#g-clip-${side})">${s}</g>`);
+  }
+
+  function bananaLeaf(x, y, len, w, rot, flip = 1) {
+    let s = `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip} 1)">`;
+    s += `<path d="M0 0C${n(w * 1.1)} ${n(-len * .2)} ${n(w * .95)} ${n(-len * .72)} ${n(w * .1)} ${-len}C${n(-w * .7)} ${n(-len * .74)} ${n(-w * .95)} ${n(-len * .22)} 0 0Z" fill="url(#g-banana)" stroke="#355a2e" stroke-width=".6"/>`;
+    s += `<path d="M0 0Q${n(w * .1)} ${n(-len * .5)} 0 ${-len}" fill="none" stroke="#d8e4b8" stroke-width="1.6" opacity=".8"/>`;
+    for (let t = .12; t < .92; t += .07) { const yy = -len * t, ww = w * Math.sin(Math.PI * Math.min(.98, t + .05)) * .92; s += `<path d="M0 ${n(yy)}Q${n(ww * .5)} ${n(yy - 5)} ${n(ww)} ${n(yy - 9)}M0 ${n(yy)}Q${n(-ww * .5)} ${n(yy - 5)} ${n(-ww)} ${n(yy - 9)}" fill="none" stroke="#3b6233" stroke-width=".45" opacity=".55"/>`; }
+    return s + '</g>';
+  }
+  function gateFoliage(side) {
+    const r = rng(side === 'l' ? 501 : 733);
+    let s = '';
+    if (side === 'l') {
+      s += bananaLeaf(40, 860, 250, 50, -34) + bananaLeaf(66, 850, 280, 54, -14) + bananaLeaf(30, 840, 200, 46, -58) + bananaLeaf(96, 860, 210, 44, 6);
+      // a jasmine branch climbing the left side of the arch
+      const stem = cubicPoly([104, 640], [70, 540], [112, 440], [86, 330], 80);
+      s += `<path d="${polyPath(stem)}" fill="none" stroke="#5f7a48" stroke-width="2" stroke-linecap="round"/>`;
+      resample(stem, 15, 6).forEach(([x, y, a], k) => {
+        const out = k % 2 ? 1 : -1;
+        s += use(r() < .5 ? 'e-leaf-a' : 'e-leaf-b', x, y, 1.5, a + 90 * out + (r() - .5) * 30);
+        if (k % 2 === 0) s += use('e-jasmine', x + out * 9, y - 4, 1.5 + r() * .5, r() * 72);
+        else s += use('e-bud', x + out * 7, y - 6, 1.3, out * 30);
+      });
+    } else {
+      s += bananaLeaf(360, 860, 250, 50, 34, -1) + bananaLeaf(334, 850, 280, 54, 14, -1) + bananaLeaf(370, 840, 200, 46, 58, -1) + bananaLeaf(304, 860, 210, 44, -6, -1);
+      // a leafy vine hanging from the right of the arch
+      const stem = cubicPoly([318, 330], [290, 380], [324, 450], [300, 530], 60);
+      s += `<path d="${polyPath(stem)}" fill="none" stroke="#5f7a48" stroke-width="1.8" stroke-linecap="round"/>`;
+      resample(stem, 13, 4).forEach(([x, y, a], k) => {
+        const out = k % 2 ? 1 : -1;
+        s += use(k % 3 ? 'e-leaf-a' : 'e-leaf-b', x, y, 1.9 - k * .03, a + 70 * out);
+        if (k % 4 === 1) s += use('e-jasmine', x - out * 6, y + 3, 1.4, r() * 72);
+      });
+    }
+    return layer(`g-fol g-fol-${side}`, s);
+  }
+
+  // A heap of white roses (with the odd blush one), drawn back to front.
+  function roseMound(cx, base, w, h, count, seed) {
+    const r = rng(seed);
+    let s = `<path d="M${cx - w / 2} ${base}Q${cx - w / 2} ${base - h * 1.05} ${cx} ${base - h * 1.1}Q${cx + w / 2} ${base - h * 1.05} ${cx + w / 2} ${base}Z" fill="url(#e-leaf)"/>`;
+    const items = [];
+    for (let i = 0; i < count; i++) {
+      const u = r() * 2 - 1, x = cx + u * w / 2, top = base - h * Math.sqrt(Math.max(0, 1 - u * u)) * (.85 + r() * .25);
+      items.push([x, top + r() * (base - top) * .9, r()]);
+    }
+    items.sort((a, b) => a[1] - b[1]).forEach(([x, y, q]) => {
+      if (q < .35) s += use(q < .17 ? 'e-leaf-a' : 'e-leaf-b', x + (q - .17) * 40, y + 3, 2, q * 900);
+      s += use(q > .9 ? 'g-prose' : q > .45 ? 'g-wrose' : 'g-wrose2', x, y, 1.5 + q * 1.1, q * 360);
+    });
+    return s;
+  }
+  function gatePavilion() {
+    const r = rng(907);
+    let s = `<ellipse cx="200" cy="772" rx="150" ry="16" fill="#8a6a50" opacity=".14"/>`;
+    // steps
+    s += `<rect x="86" y="762" width="228" height="10" fill="#f1e2c6" stroke="${GILT}" stroke-width=".6"/><rect x="98" y="754" width="204" height="9" fill="#f5e8cf" stroke="${GILT}" stroke-width=".6"/><rect x="110" y="746" width="180" height="9" fill="#f8eedb" stroke="${GILT}" stroke-width=".6"/>`;
+    // back pillars, then the couple walking in, then the front pillars
+    [150, 250].forEach(x => { s += `<rect x="${x - 3.5}" y="560" width="7" height="187" fill="#e6d1a6" stroke="${GILT}" stroke-width=".4"/>`; });
+    s += `<image href="assets/wedding-pheras.webp?v=1" x="152" y="600" width="96" height="144.8" preserveAspectRatio="xMidYMax meet"/>`;
+    [125, 275].forEach(x => {
+      s += `<rect x="${x - 7}" y="566" width="14" height="180" ${gilt(.6)}/>`;
+      [x - 3.5, x, x + 3.5].forEach(fx => { s += `<path d="M${fx} 576V738" stroke="#8c6628" stroke-width=".5" opacity=".7"/>`; });
+      s += `<rect x="${x - 10}" y="560" width="20" height="7" rx="1.5" ${gilt(.5)}/><rect x="${x - 10}" y="738" width="20" height="8" rx="1.5" ${gilt(.5)}/>`;
+    });
+    // cusped arch between the front pillars, and a hanging lamp
+    s += `<path d="M132 610Q134 588 150 584Q156 568 172 570Q180 556 200 556Q220 556 228 570Q244 568 250 584Q266 588 268 610" fill="none" stroke="url(#f-foil)" stroke-width="3.2"/><path d="M132 610Q134 588 150 584Q156 568 172 570Q180 556 200 556Q220 556 228 570Q244 568 250 584Q266 588 268 610" fill="none" stroke="#8c6628" stroke-width=".5"/>`;
+    s += `<path d="M200 560V574" stroke="#a37a34" stroke-width=".7"/><path d="M194 574H206L203 584H197Z" ${gilt(.4)}/><circle cx="200" cy="587" r="1.6" fill="url(#e-ruby)"/>`;
+    // cornice
+    s += `<rect x="98" y="536" width="204" height="24" ${gilt(.7)}/><path d="M98 543H302M98 553H302" stroke="#8c6628" stroke-width=".55"/>`;
+    for (let x = 102; x < 300; x += 6) s += `<rect x="${x}" y="545" width="3" height="6" fill="#a37a34" opacity=".6"/>`;
+    // dome, ribs, finial and corner urns
+    s += `<path d="M106 536C106 468 158 440 200 410C242 440 294 468 294 536Z" fill="url(#g-glass)" stroke="url(#f-foil)" stroke-width="2"/>`;
+    for (let k = -3; k <= 3; k++) s += `<path d="M200 412Q${200 + k * 34} ${452 + Math.abs(k) * 4} ${200 + k * 29} 536" fill="none" stroke="${k === 0 ? '#c9a050' : 'url(#f-foil)'}" stroke-width="${k === 0 ? 1.8 : 1.3}"/>`;
+    s += `<path d="M118 492Q200 470 282 492" fill="none" stroke="url(#f-foil)" stroke-width="1.4"/><path d="M110 516Q200 498 290 516" fill="none" stroke="url(#f-foil)" stroke-width="1.2"/>`;
+    s += `<path d="M192 412Q200 400 208 412Z" ${gilt(.5)}/><ellipse cx="200" cy="398" rx="6" ry="7" ${gilt(.5)}/><path d="M200 391V376" stroke="#c9a050" stroke-width="1.6"/><circle cx="200" cy="374" r="2.4" ${gilt(.4)}/>`;
+    [104, 296].forEach(x => { s += `<path d="M${x - 6} 536Q${x - 8} 522 ${x} 516Q${x + 8} 522 ${x + 6} 536Z" ${gilt(.5)}/><path d="M${x} 516V506" stroke="#c9a050" stroke-width="1.2"/><circle cx="${x}" cy="505" r="1.8" ${gilt(.35)}/>`; });
+    // white roses along the cornice and cascading down the front pillars
+    let roses = '';
+    for (let x = 100; x <= 300; x += 8.5) roses += use(r() < .5 ? 'e-leaf-a' : 'e-leaf-b', x, 532, 1.4, 180 + (r() - .5) * 120);
+    for (let x = 100; x <= 300; x += 9) roses += use(r() < .1 ? 'g-prose' : r() < .5 ? 'g-wrose' : 'g-wrose2', x + (r() - .5) * 3, 532 + (r() - .5) * 5, 1.15 + r() * .35, r() * 360);
+    [[104, 534], [296, 534]].forEach(([x, y]) => { roses += roseMound(x, y + 22, 44, 30, 16, x); });
+    [125, 275].forEach((x, i) => {
+      for (let y = 566, k = 0; y < 690; y += 9, k++) {
+        const sc = 1.5 - k * .055;
+        roses += use(k % 2 ? 'e-leaf-a' : 'e-leaf-b', x + (k % 2 ? 9 : -9), y, 1.3, k % 2 ? 60 : -60) + use(r() < .12 ? 'g-prose' : 'g-wrose', x + (r() - .5) * 6, y, sc, r() * 360);
+      }
+    });
+    s += roses;
+    // the big rose mounds either side of the steps
+    s += roseMound(70, 880, 230, 150, 70, 11) + roseMound(330, 880, 230, 150, 70, 23);
+    return layer('g-pav', s);
+  }
+
+  function gateSeal() {
+    let s = `<circle cx="200" cy="236" r="64" fill="#fff"/><circle cx="200" cy="236" r="64" fill="none" stroke="#c9a050" stroke-width="1.5"/><circle cx="200" cy="236" r="68.5" fill="none" stroke="#d8b261" stroke-width="1.6"/>`;
+    s += `<image href="assets/seal-gold.png?v=56" x="143" y="177.5" width="114" height="118.6"/>`;
+    const sprig = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})">${use('e-leaf-a', -12, 2, 1.7, -70)}${use('e-leaf-b', 12, 4, 1.6, 70)}${use('e-leaf-a', 2, 12, 1.5, 175)}${use('g-prose', 0, 0, 1.55)}${use('g-prose', -13, 9, 1.05, 40)}${use('g-wrose', 12, -9, 1, 80)}${use('e-bud', -20, -4, 1.3, -60)}</g>`;
+    s += sprig(124, 172, -28) + sprig(277, 302, 152);
+    s += `<text x="200" y="336" text-anchor="middle" font-family="Cormorant, 'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="13.5" letter-spacing="3.4" fill="#8a6326">24 &amp; 25 FEBRUARY 2027</text>`;
+    return layer('g-seal', s);
+  }
+  const gateGlow = () => layer('g-glow', `<circle cx="200" cy="236" r="130" fill="url(#g-glow)"/>`);
+  const gateDrawn = () => [gateBg(), gateFoliage('l'), gateFoliage('r'), gatePavilion(), gateArch('l'), gateArch('r'), gateGlow(), gateSeal()];
+
+  /* The entrance in use: a painted arch-and-pavilion scene (assets/entrance.webp, by a friend of the couple), with
+     the couple's own wedding illustration walking up into the pavilion, and the HK seal where the monogram sits. */
+  const PV = '0 0 948 1684';
+  const player = (cls, body) => `<svg class="gate-svg ${cls}" viewBox="${PV}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${body}</svg>`;
+  function gateScene() {
+    return player('g-bg', `<image href="assets/entrance.webp?v=4" width="948" height="1684"/>`);
+  }
+  function gateSealOver() {
+    const cx = 474, cy = 452, R = 165;
+    // a soft ivory halo, so the seal sits in light rather than on a patch of pattern
+    let s = `<circle cx="${cx}" cy="${cy}" r="270" fill="url(#g-halo)"/>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#c9a050" stroke-width="3.2"/><circle cx="${cx}" cy="${cy}" r="${R + 10}" fill="none" stroke="#d8b261" stroke-width="3.4"/>`;
+    // two crescents of roses and leaves hugging the ring from outside, clear of the lettering
+    const r = rng(1207);
+    const crescent = (a0, a1, heart) => {
+      let leaves = '', flowers = '';
+      const RR = 202, n = Math.round(Math.abs(a1 - a0) / 7);
+      for (let i = 0; i <= n; i++) {
+        const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180, x = cx + Math.cos(a) * RR, y = cy + Math.sin(a) * RR;
+        const tan = (a * 180 / Math.PI) + 90;
+        leaves += use(i % 2 ? 'e-leaf-a' : 'e-leaf-b', x, y, 2.5 + r() * .5, tan + (i % 2 ? 62 : -62) + (r() - .5) * 20);
+        if (i % 3 === 1) leaves += use('e-leaf-a', x + Math.cos(a) * 14, y + Math.sin(a) * 14, 2.2, tan + 180 + (r() - .5) * 40);
+      }
+      const at = (deg, rad = RR) => { const a = deg * Math.PI / 180; return [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]; };
+      const span = a1 - a0;
+      [[.5, 'g-prose', 2.7], [.32, 'g-wrose', 2.25], [.68, 'g-wrose2', 2.25], [.16, 'g-prose', 1.8], [.84, 'g-prose', 1.8]].forEach(([t, id, sc]) => {
+        const [x, y] = at(a0 + span * t, RR + 4); flowers += use(id, x, y, sc, r() * 360);
+      });
+      [[.04, -1], [.96, 1]].forEach(([t, sg]) => { const [x, y] = at(a0 + span * t, RR + 2); flowers += use('e-bud', x, y, 2.4, a0 + span * t + 90 * sg); });
+      const [hx, hy] = at(a0 + span * .5, RR + 22); flowers += use('e-jasmine', hx, hy, 2.4, r() * 72);
+      return leaves + flowers;
+    };
+    s += crescent(-128, -52) + crescent(52, 128);   // mirror images: centred above and below the seal
+    return player('g-seal', s);
+  }
+  const gateGlowOver = () => player('g-glow', `<circle cx="474" cy="452" r="270" fill="url(#g-glow-p)"/>`);
+  const gateMono = () => player('g-mono', `<image href="assets/seal-gold.png?v=56" x="325.5" y="297.5" width="297" height="309"/>`);
+  const gate = () => [gateScene(), gateGlowOver(), gateSealOver(), gateMono()];
+
+  return {gate, gateDrawn, sceneBaraatScene, sceneHaldiCouple, sceneSangeetCouple, sceneMuhuratCouple, sceneHaldi, sceneSangeet, sceneBaraat, sceneMuhurat, garland, diya, defs, thoranam, haar, crest, divider, corner, temple, camel, dunes, muggulu, vine, floralArch, jharokha, curtain, necklace, medallionRing, monogram, iconHaldi, iconSitar, iconChhatri, iconKalash, lotus, giftFrame};
 })();

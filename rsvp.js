@@ -40,9 +40,10 @@
     if (!name) { err.textContent = 'Please tell us your name.'; err.hidden = false; form.name.focus(); return; }
     if (!party) { err.textContent = 'Please choose Family or Couple.'; err.hidden = false; return; }
     if (form.company.value) return;                                  // a bot filled the hidden field
-    const rec = {name, party, invitedAs: (new URLSearchParams(location.search).get('to') || '').slice(0, 60), at: new Date().toISOString()};
+    const rec = {name, party, at: new Date().toISOString()};
     store.set(store.get().concat(rec));                               // locked in on this device first
     form.hidden = true; done.querySelector('b').textContent = name; done.hidden = false;
+    if (window.KH) window.KH.celebrate();
     if (await send(rec)) store.set(store.get().filter(r => r.at !== rec.at));
   });
   $('#rsvp-dialog').addEventListener('close', () => {
