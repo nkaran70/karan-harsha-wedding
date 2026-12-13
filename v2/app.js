@@ -99,146 +99,66 @@
   }
   hangLadis();
 
-  /* ── The curtains: velvet pleats on a gilt rod ── */
-  const doorEls = $$('.door');
-  const rod = $('#rod');
-  const badge = $('#badge');
-  const halo = badge.querySelector('.halo');
-  const OV = 6;                 // each pleat tucks under its neighbour so the drape never shows a gap
-  const GATHER = .26, PINCH = .7, OPEN_MS = 2300, LIFT_MS = 280;
-  const lift = () => reduced() ? 0 : LIFT_MS;   // the badge lifts first, then the curtains begin to move
-  const seeded = seed => () => {
-    seed = seed + 0x6D2B79F5 | 0;
-    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-  const svgUrl = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
-  // A small scattered gold buti woven into the velvet.
-  const buti = (x, y) => `<circle cx='${x}' cy='${y}' r='1.2'/><circle cx='${x}' cy='${y - 3}' r='.7'/><circle cx='${x}' cy='${y + 3}' r='.7'/><circle cx='${x - 3}' cy='${y}' r='.7'/><circle cx='${x + 3}' cy='${y}' r='.7'/>`;
-  const BUTI = svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='44' height='52'><g fill='#e4c582' opacity='.32'>${buti(11, 13)}${buti(33, 39)}</g></svg>`);
-  let pleats = [];
-  let hungAt = 0;
+  /* ── The entrance: a carved arch and a rose-draped pavilion (art.js), drawn as stacked layers ── */
+  const gateBox = $('#gate');
+  gateBox.innerHTML = Art.gate().join('');
+  const G = sel => gateBox.querySelector(sel);
+  const L = {bg: G('.g-bg'), glow: G('.g-glow'), seal: G('.g-seal'), mono: G('.g-mono')};
+  const OPEN_MS = 2800, LIFT_MS = 280;
+  const lift = () => reduced() ? 0 : LIFT_MS;
+  const GW = 948, GH = 1684;
+  // Every layer is cropped alike ("slice"); this maps a point of the picture to a layer's pixels.
+  function gatePoint(x, y) {
+    const W = gateBox.clientWidth, H = gateBox.clientHeight, k = Math.max(W / GW, H / GH);
+    return `${((W - GW * k) / 2 + x * k).toFixed(1)}px ${((H - GH * k) / 2 + y * k).toFixed(1)}px`;
+  }
+  // How far to zoom so the seal's white disc (radius 165 in the picture) covers the whole panel.
+  function zoomToCover() {
+    const W = gateBox.clientWidth, H = gateBox.clientHeight, k = Math.max(W / GW, H / GH);
+    const sx = (W - GW * k) / 2 + 474 * k, sy = (H - GH * k) / 2 + 452 * k;
+    const far = Math.max(Math.hypot(sx, sy), Math.hypot(W - sx, sy), Math.hypot(sx, H - sy), Math.hypot(W - sx, H - sy));
+    return far / (165 * k) * 1.08;
+  }
+  function placeOrigins() {
+    const seal = gatePoint(474, 452);
+    [L.seal, L.glow, L.mono, L.bg].forEach(el => { el.style.transformOrigin = seal; });
+  }
+  placeOrigins();
   let anims = [];
 
-  // One fold, lit from the opening: a dark valley, a rounded crest catching the light, back into shadow.
-  // Brightness is sampled across the fold and laid over the velvet as shadow or sheen.
-  function foldShade(R, edge, mirror) {
-    const c = .32 + R() * .16, depth = .5 + R() * .5;
-    const tone = b => b < .5
-      ? `rgba(16,0,6,${((.5 - b) / .5 * .9).toFixed(3)})`
-      : `rgba(255,208,220,${((b - .5) / .5 * .24).toFixed(3)})`;
-    const stops = [];
-    for (let i = 0; i <= 16; i++) {
-      const t = i / 16;
-      let b;
-      if (edge) b = t < .3 ? .1 + t / .3 * .42 : t > .9 ? .5 - (t - .9) / .1 * .3 : .52 + Math.sin((t - .3) / .6 * Math.PI) * .05;
-      else {
-        const ao = .3 + .7 * Math.pow(Math.sin(Math.PI * t), .7);
-        const lit = .55 + .45 * Math.cos(Math.PI * (t - c) / (t < c ? c : 1 - c));
-        // Shallow folds stay soft across the crest but meet their neighbours in the same deep valley.
-        b = .5 + (ao * lit - .5) * (1 - (1 - depth) * Math.sin(Math.PI * t));
-      }
-      stops.push(`${tone(b)} ${((mirror ? 1 - t : t) * 100).toFixed(1)}%`);
-    }
-    if (mirror) stops.reverse();
-    let s = `linear-gradient(90deg,${stops.join(',')})`;
-    if (!edge && R() < .3) {
-      const p = 60 + R() * 10, q = mirror ? 100 - p - 12 : p;
-      s = `linear-gradient(90deg,transparent ${q}%,rgba(16,0,6,.22) ${q + 6}%,transparent ${q + 12}%),` + s;
-    }
-    return s;
-  }
-
-  function hangCurtains() {
-    const half = (doors.clientWidth || innerWidth) / 2;
-    const count = clamp(Math.round(half / 26), 7, 14);
-    hungAt = half * 2;
-    pleats = [];
-    let hooks = '';
-    doorEls.forEach((door, side) => {
-      const R = seeded(side ? 61 : 23);
-      const widths = Array.from({length: count}, (_, k) => k === count - 1 ? 1.2 : .62 + R() * .8);
-      const sum = widths.reduce((a, b) => a + b, 0);
-      door.querySelectorAll('.pleat').forEach(el => el.remove());
-      let x = 0;
-      widths.forEach((f, k) => {
-        const w = f / sum * half, edge = k === count - 1, bx = x - OV;
-        const pos = side ? `right ${-bx}px top 0` : `${-bx}px 0`;
-        const el = document.createElement('div');
-        el.className = 'pleat';
-        el.style.cssText = `${side ? 'right' : 'left'}:${bx}px;width:${w + OV + (edge ? 1 : 0)}px;z-index:${k + 1}`;
-        const cloth = el.appendChild(document.createElement('div'));
-        cloth.className = edge ? 'cloth edge' : 'cloth';
-        cloth.style.setProperty('--bd', `${(-k * .45 - side * 1.3).toFixed(2)}s`);
-        // Light pools at the opening and falls away towards the outer edges.
-        cloth.style.background = `${foldShade(R, edge, side)},${BUTI} ${pos}/44px 52px,hsl(344 64% ${(20 + 6 * x / half + R() * 1.6).toFixed(1)}%)`;
-        if (edge) cloth.innerHTML = '<i class="hem"></i>';
-        door.appendChild(el);
-        hooks += `<i class="hook" style="${side ? 'right' : 'left'}:${(x + w / 2).toFixed(1)}px"></i>`;
-        pleats.push({el, side, x, w, k, last: count - 1});
-        x += w;
-      });
-      door.classList.add('hung');
-    });
-    rod.innerHTML = hooks;
-    Array.from(rod.children).forEach((h, i) => { pleats[i].hook = h; });
-  }
-  hangCurtains();
-
-  // The badge springs up off the fabric in a warm glow and floats away; then the drape gathers into
-  // tight folds at each side, hem trailing the rod, and the bunches slip away.
+  // Tap: the seal gives a little pop, then the whole scene pushes in towards it; the HK artwork fades as we
+  // pass through, the seal's white fills the screen and melts away into the invitation, where the toran
+  // and strings drop in as before. Transform and opacity only.
   function curtainAnims() {
-    const half = hungAt / 2;
-    const dur = reduced() ? 1 : OPEN_MS;
-    const ease = 'cubic-bezier(.62,.02,.3,1)', exit = 'cubic-bezier(.55,0,.8,.2)';
-    const gone = {transform: 'translateY(-34px) scale(1.16)', opacity: 0, filter: 'blur(6px)'};
-    const list = [
-      badge.animate([
-        {transform: 'translateY(0) scale(.95)', opacity: 1, filter: 'blur(0px)', easing: 'cubic-bezier(.2,.9,.3,1.25)'},
-        {transform: 'translateY(-10px) scale(1.06)', opacity: 1, filter: 'blur(0px)', offset: .14, easing: 'cubic-bezier(.45,0,.75,.5)'},
-        {...gone, offset: .42}, gone
-      ], {duration: dur, fill: 'both'}),
-      halo.animate([
-        {opacity: 0, transform: 'translate(-50%,-50%) scale(.5)'},
-        {opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .14},
-        {opacity: 0, transform: 'translate(-50%,-50%) scale(1.5)', offset: .45},
-        {opacity: 0, transform: 'translate(-50%,-50%) scale(1.5)'}
-      ], {duration: dur, fill: 'both'})
+    const dur = reduced() ? 1 : OPEN_MS, Z = zoomToCover();
+    const pop = 'cubic-bezier(.2,.9,.3,1.25)', dive = 'cubic-bezier(.55,0,.85,.4)';
+    const o = {duration: dur, fill: 'both'};
+    return [
+      L.mono.animate([
+        {transform: 'none', opacity: 1, easing: pop}, {transform: 'scale(1.05)', opacity: 1, offset: .12, easing: dive},
+        {transform: `scale(${(Z * .55).toFixed(2)})`, opacity: 0, offset: .52}, {transform: `scale(${(Z * .55).toFixed(2)})`, opacity: 0}
+      ], o),
+      L.seal.animate([
+        {transform: 'none', easing: pop}, {transform: 'scale(1.05)', offset: .12, easing: dive},
+        {transform: `scale(${Z.toFixed(2)})`, offset: .7}, {transform: `scale(${Z.toFixed(2)})`}
+      ], o),
+      L.glow.animate([
+        {opacity: .45, transform: 'scale(.85)'}, {opacity: 1, transform: 'scale(1.1)', offset: .12},
+        {opacity: 0, transform: `scale(${(Z * .6).toFixed(2)})`, offset: .55}, {opacity: 0, transform: `scale(${(Z * .6).toFixed(2)})`}
+      ], o),
+      L.bg.animate([
+        {transform: 'none', easing: pop}, {transform: 'scale(1.02)', offset: .12, easing: dive},
+        {transform: `scale(${(Z * .8).toFixed(2)})`, offset: .7}, {transform: `scale(${(Z * .8).toFixed(2)})`}
+      ], o),
+      doors.animate([{opacity: 1}, {opacity: 1, offset: .64}, {opacity: 0, offset: .93, easing: 'ease-out'}, {opacity: 0}], o)
     ];
-    doorEls.forEach((door, side) => {
-      const dir = side ? -1 : 1;
-      const own = pleats.filter(p => p.side === side);
-      const lead = own[own.length - 1];
-      const bunch = lead.x * GATHER + lead.w * PINCH;
-      const off = bunch + 60;
-      const slide = (du, s) => `translateX(${(dir * du).toFixed(1)}px)${s ? ` scaleX(${s})` : ''}`;
-      const move = (el, du, s, delay) => list.push(el.animate(
-        [{transform: slide(0, s && 1), easing: ease}, {transform: slide(du, s), offset: .64, easing: exit}, {transform: slide(du - off, s)}],
-        {duration: dur, delay, fill: 'both'}));
-      own.forEach(p => {
-        const delay = reduced() ? 0 : LIFT_MS + (p.last - p.k) * 16;
-        move(p.el, p.x * (GATHER - 1) + OV * (1 - PINCH), PINCH, delay);
-        move(p.hook, p.x * GATHER + p.w * PINCH / 2 - p.x - p.w / 2, 0, delay);
-        if (reduced()) return;
-        const lean = dir * (.6 + 2.6 * p.x / half);
-        list.push(p.el.firstChild.animate([
-          {transform: 'skewX(0deg)'},
-          {transform: `skewX(${lean.toFixed(2)}deg)`, offset: .3},
-          {transform: `skewX(${(-lean * .25).toFixed(2)}deg)`, offset: .58},
-          {transform: 'skewX(0deg)', offset: .68},
-          {transform: `skewX(${(lean * .8).toFixed(2)}deg)`}
-        ], {duration: dur, delay, easing: 'ease-in-out'}));
-      });
-    });
-    return list;
   }
   const stopCurtains = () => { anims.forEach(a => a.cancel()); anims = []; };
 
   let resizeTimer = 0;
   addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (!opened && !busy && doors.clientWidth !== hungAt) { stopCurtains(); hangCurtains(); } }, 150);
+    resizeTimer = setTimeout(() => { if (!busy) placeOrigins(); }, 150);
   });
 
   /* ── Opening and closing ── */
@@ -259,8 +179,9 @@
       doors.classList.remove('pressing');
       doors.classList.add('open');
       anims = curtainAnims();
-      later(() => { invite.classList.add('opened'); setBars(false); }, lift() + 300);
-      later(() => petals.burst(162, 2400), lift() + 650);
+      // the invitation starts its own opening just as the seal's white begins to melt away
+      later(() => { invite.classList.add('opened'); setBars(false); }, Math.round(OPEN_MS * .58));
+      later(() => petals.burst(162, 2400), Math.round(OPEN_MS * .66));
       later(() => {
         doors.hidden = true;
         root.classList.remove('locked');
@@ -268,7 +189,7 @@
         scrollPacing.start();
         live.textContent = 'The invitation is open. Scroll to read.';
         hero.focus({preventScroll: true});
-      }, lift() + OPEN_MS + 260);
+      }, OPEN_MS + 200);
     }, 220);
   }
 
@@ -282,7 +203,7 @@
       root.classList.add('locked');
       stopCurtains();
       doors.hidden = false;
-      if (doors.clientWidth !== hungAt) hangCurtains();
+      placeOrigins();
       anims = curtainAnims();
       anims.forEach(a => { a.finish(); a.reverse(); });
       void doors.offsetWidth;
@@ -311,11 +232,11 @@
   // An element fully hidden by its own clip-path never intersects, so clip reveals watch their parent.
   const watchers = new Map();
   let camelsDone = 0;
-  // Browser bars take the curtain's velvet while it is closed, and the page's cream once it is open.
+  // Browser bars take the entrance's gold while it is closed, and the page's cream once it is open.
   const themeMeta = document.querySelector('meta[name=theme-color]');
   function setBars(closed) {
     root.classList.toggle('curtained', closed);
-    if (themeMeta) themeMeta.content = closed ? '#5a1429' : '#efe2d6';
+    if (themeMeta) themeMeta.content = closed ? '#d9c09a' : '#efe2d6';
   }
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     entries.forEach(entry => {

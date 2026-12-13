@@ -20,7 +20,7 @@
 html{background:#3d0a1a;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 html.locked,html.locked body{overflow:hidden;height:100%}
 /* While the curtains are closed the browser bars (iPhone Safari) should pick up the velvet, not the pale page behind it. */
-html.curtained,html.curtained body{background:#5a1429}
+html.curtained,html.curtained body{background:#d9c09a}
 body{margin:0;font:500 18px/1.5 var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased;background:var(--buti) center top/44px 52px,linear-gradient(90deg,#33081a,#571129 50%,#33081a)}
 h1,h2,h3,p,ol{margin:0;padding:0}
 h1,h2,h3{font-weight:400}
@@ -186,54 +186,24 @@ img.art{filter:brightness(1.07) saturate(1.08)}
 .replay:hover{background:var(--maroon);color:#fbefe6}
 .closing-band{width:min(100%,300px);margin:34px auto 0}
 
-/* ─── Curtains ─────────────────────────────────────────────── */
-/* Each pleat is its own strip (built in app.js) so the drape can gather into folds as it opens. */
-.doors{position:fixed;inset:0;z-index:100;display:none;--rod:calc(env(safe-area-inset-top) + 18px);--seal:clamp(176px,24vmin,240px);--seal-y:calc(50% - 20px)}
+/* ─── The entrance ──────────────────────────────────────────
+   A portrait scene (art.js, viewBox 400×860) that fills a phone; on wider screens it stands as a tall panel on velvet.
+   Each layer is its own compositor layer, so the opening moves without repainting. */
+.doors{position:fixed;inset:0;z-index:100;display:none;background:var(--buti) center/44px 52px,linear-gradient(90deg,#33081a,#571129 50%,#33081a)}
 .js .doors{display:block}
 .doors[hidden]{display:none}
-.wall{position:absolute;left:0;right:0;top:0;height:var(--rod);z-index:1;background:linear-gradient(#10020600,#10020680),#2a0a12;transition:opacity .6s}
-.door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;z-index:1;
-  background:repeating-linear-gradient(90deg,#2c0510 0,#5a1128 6px,#8c2a45 10px,#6b1531 15px,#2c0510 25px)}
-.door.hung{background:none}
-.door-l{left:0}
-.door-r{right:0}
-.pleat{position:absolute;top:calc(var(--rod) + 2px);bottom:-14px}
-.door-l .pleat{transform-origin:0 0}
-.door-r .pleat{transform-origin:100% 0}
-/* Each fold casts a soft shadow onto the one it overlaps, deepening as the drape gathers. */
-.pleat::before{content:'';position:absolute;top:0;bottom:0;width:9px;opacity:.5;transition:opacity .9s ease}
-.door-l .pleat::before{right:100%;background:linear-gradient(270deg,rgba(16,0,6,.5),transparent)}
-.door-r .pleat::before{left:100%;background:linear-gradient(90deg,rgba(16,0,6,.5),transparent)}
-.doors.open .pleat::before{opacity:1}
-.cloth{position:absolute;inset:0;transform-origin:50% 0;animation:billow 6.5s ease-in-out var(--bd) infinite alternate}
-.cloth.edge{animation:none}
-@keyframes billow{from{transform:skewX(-.22deg)}to{transform:skewX(.22deg)}}
-/* Light falls from the rod: shadow under the heading, a soft fall-off towards the floor. */
-.cloth::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,0,6,.6),rgba(16,0,6,.14) 4%,transparent 13%,transparent 58%,rgba(16,0,6,.38))}
-/* A single gilt edging down the leading edge. */
-.hem{position:absolute;top:0;bottom:0;width:11px;background:
-  linear-gradient(rgba(226,194,126,.7),rgba(226,194,126,.7)) 0 0/1px 100% no-repeat,
-  linear-gradient(90deg,#8a642c,#d8b76e 30%,#f5e2a9 52%,#cfab60 76%,#86602a) 100% 0/6px 100% no-repeat}
-.door-l .hem{right:7px}
-.door-r .hem{left:7px;transform:scaleX(-1)}
-.rod{position:absolute;left:0;right:0;top:calc(var(--rod) - 3.5px);height:7px;z-index:2;transition:opacity .5s}
-.rod::before{content:'';position:absolute;inset:0 -4px;border-radius:4px;background:linear-gradient(180deg,#fbeab4,#d8b261 35%,#97702c 68%,#c9a050 88%,#7a5620);box-shadow:0 3px 6px rgba(10,0,3,.55)}
-.hook{position:absolute;top:-3.5px;width:9px;height:13px;margin:0 -4.5px;border-radius:50%;border:1.5px solid;border-color:#f3dd9f #b18a3f #77551f #d4b266;box-shadow:0 1px 2px rgba(10,0,3,.4)}
-/* The monogram badge sits whole across the seam, and lifts away in a warm glow when tapped. */
-.door-badge{position:absolute;left:50%;top:var(--seal-y);z-index:3;width:var(--seal);margin:calc(var(--seal) / -2) 0 0 calc(var(--seal) / -2);pointer-events:none;transition:transform .25s ease}
-.door-badge .seal{width:100%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #c9a050,0 0 0 5px #fff,0 0 0 6.5px #d8b261,0 10px 18px rgba(20,3,8,.5);display:grid;place-items:center}
-.door-badge .seal img{width:92%;height:auto;display:block;filter:brightness(.97) saturate(1.2)}
-.halo{position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,228,170,.6),rgba(255,208,140,.2) 55%,transparent);opacity:0;transform:translate(-50%,-50%) scale(.5)}
-.doors.pressing .door-badge{transform:scale(.95)}
+.gate{position:absolute;top:0;bottom:0;left:50%;width:min(100%,calc(var(--vh) * .5629));transform:translateX(-50%);overflow:hidden;background:#f3e4d6;box-shadow:0 0 0 1px rgba(214,178,108,.5),0 0 60px rgba(10,0,4,.6)}
+.gate-svg{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform,opacity}
+.g-glow{opacity:.45;animation:gate-glow 2.8s ease-in-out infinite alternate}
+@keyframes gate-glow{from{opacity:.3}to{opacity:.85}}
+.doors.open .g-glow{animation:none}
 .door-btn{position:absolute;inset:0;z-index:3}
-.door-btn .ring{position:absolute;left:50%;top:var(--seal-y);width:calc(var(--seal) + 24px);height:calc(var(--seal) + 24px);margin:calc(var(--seal) / -2 - 12px) 0 0 calc(var(--seal) / -2 - 12px);border-radius:50%;border:1px solid rgba(246,222,170,.7);opacity:0;animation:ring 2.8s cubic-bezier(.2,.6,.3,1) 1.4s infinite}
-@keyframes ring{0%{transform:scale(.8);opacity:0}20%{opacity:.9}100%{transform:scale(1.35);opacity:0}}
-.door-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 40px);z-index:4;text-align:center;padding:11px 20px 11px 24px;border-radius:999px;background:rgba(58,9,24,.82);box-shadow:0 0 0 1px rgba(214,178,108,.5);white-space:nowrap;font:600 12px/1 var(--serif);letter-spacing:.34em;text-transform:uppercase;color:#ebcf9c;pointer-events:none;animation:breathe 2.6s ease-in-out infinite;transition:opacity .4s}
-@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+.door-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:4;text-align:center;padding:11px 20px 11px 24px;border-radius:999px;background:rgba(90,18,41,.88);box-shadow:0 0 0 1px rgba(214,178,108,.7),0 8px 18px -6px rgba(40,8,16,.5);white-space:nowrap;font:600 12px/1 var(--serif);letter-spacing:.34em;text-transform:uppercase;color:#f0d9a8;pointer-events:none;animation:breathe 2.6s ease-in-out infinite;transition:opacity .4s}
+@keyframes breathe{0%,100%{opacity:.7}50%{opacity:1}}
 .doors.open .door-btn{display:none}
 .doors .door-hint{transition:opacity .6s ease 1.7s}
 .doors.open .door-hint{opacity:0;animation:none;transition:opacity .4s}
-.doors.open .rod,.doors.open .wall{opacity:0;transition:opacity .6s ease 1.7s}
+@media (prefers-reduced-motion:reduce){.g-glow,.door-hint{animation:none!important}}
 
 .petals{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
 
@@ -355,7 +325,6 @@ img.art{filter:brightness(1.07) saturate(1.08)}
 .twinkles i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);background:var(--star) center/contain no-repeat;opacity:0;animation:twinkle var(--t) ease-in-out var(--dl) infinite}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 .js .invite:not(.opened) .twinkles,.off .twinkles{display:none}
-.off .flame,.off .diya::before{animation-play-state:paused}
 
 /* ─── Celebrations: the original thread and type, with a painted scene for each event ─── */
 .celebrations{padding-top:10px}
@@ -404,28 +373,16 @@ img.art{filter:brightness(1.07) saturate(1.08)}
 
 /* ─── Closing ─── */
 .closing.panel{margin-top:30px}
-.closing.panel.last{padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
+.closing.panel.last{padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}
 .panel .signoff{color:#ecd3bd}
 .panel .signature{display:inline-block;white-space:nowrap;font-size:clamp(40px,12vw,52px);padding:.1em .16em .2em;background:linear-gradient(100deg,#c9a050,#fbe6ad 38%,#dcb768 58%,#f3d58d 78%,#b8904a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 3px rgba(20,3,8,.5))}
 .panel .signature span{-webkit-text-fill-color:#fbeedd;color:#fbeedd;opacity:.85}
 .panel .replay{border-color:rgba(233,201,124,.6);color:#f0dcae;white-space:nowrap;padding:0 20px;font-size:11.5px;letter-spacing:.13em}
 .panel .replay:hover{background:var(--gilt);color:#4a0e1f}
-.diyas{display:flex;justify-content:center;align-items:flex-end;gap:24px;margin:44px auto 0}
-.diya{position:relative;width:36px;font-style:normal}
-.diya:nth-child(3){width:50px}
-.diya:nth-child(2),.diya:nth-child(4){width:42px}
-.diya::before{content:'';position:absolute;left:50%;top:14%;width:330%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,200,104,.5),rgba(255,170,70,.13) 52%,transparent);animation:glow 2.3s ease-in-out infinite alternate}
-.diya svg{position:relative}
-.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.2s ease-in-out infinite alternate}
-.diya:nth-child(2n) .flame,.diya:nth-child(2n)::before{animation-delay:-.5s}
-.diya:nth-child(3n) .flame,.diya:nth-child(3n)::before{animation-delay:-.9s;animation-duration:1.5s}
-@keyframes flicker{0%{transform:none}30%{transform:scale(.93,1.09) skewX(4deg)}62%{transform:scale(1.05,.94) skewX(-4deg)}100%{transform:scale(.97,1.05) skewX(2deg)}}
-@keyframes glow{from{opacity:.65}to{opacity:1}}
-.closing-band{margin-top:22px}
+.closing.panel .closing-band{margin-top:40px}
 
 @media (prefers-reduced-motion:reduce){
   .twinkles{display:none}
-  .flame,.diya::before{animation:none!important}
   .js .drop-in{transform:none}
 }
 .t-base .twinkles i:nth-child(2n){display:none}
@@ -442,3 +399,5 @@ img.art{filter:brightness(1.07) saturate(1.08)}
 .js .bloom-arch.wiped.in .wipe,.js .bloom-arch.wiped.in .wipe img{transform:none;transition:transform 2.8s cubic-bezier(.45,0,.2,1)}
 .hero .muggulu,.bloom,.drop-in,.medal-ring{will-change:transform}
 @media (prefers-reduced-motion:reduce){.js .bloom-arch.wiped .wipe,.js .bloom-arch.wiped .wipe img{transform:none}}
+
+.art-credit{margin-top:22px;font:italic 500 13px/1.4 var(--serif);letter-spacing:.02em;color:var(--ink-faint);opacity:.85}
