@@ -28,7 +28,7 @@ Reduced-motion settings are respected. Without JavaScript the entrance is skippe
 
 ## Smoothness
 
-The page sorts devices into three rendering tiers (see the script in `index.html` and the `.t-mid` / `.t-base` rules in `styles.css`). A slow first few frames step a device down a tier. Reveals and the opening move only by transform and opacity. The embroidered pieces ship as images of their SVG drawing. Wheel and trackpad scroll natively; touch keeps a weighted feel.
+The page sorts devices into three rendering tiers (see the script in `index.html` and the `.t-mid` / `.t-base` rules in `styles.css`). A slow first few frames step a device down a tier. Reveals and the opening move only by transform and opacity. The embroidered pieces ship as images of their SVG drawing. Wheel and trackpad scroll natively. On touch the scroll is deliberately slower than the phone's own, so guests take in each scene: the page follows the finger at 0.82 of its travel, a flick coasts a short way and slows to a gentle stop, and a hard flick is braked smoothly back to a calm pace (the `GLIDE`, `CRUISE` and `BRAKE` values in `app.js`). It eases to rest at the top and bottom.
 
 ## Files
 

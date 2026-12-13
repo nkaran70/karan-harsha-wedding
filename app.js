@@ -359,62 +359,113 @@
   });
   observeAll();
 
-  /* ── Weighted scrolling: continuous movement with a soft, slower response. ── */
+  /* ── Weighted scrolling on touch: slower than the phone's own, so guests take in each scene as it arrives,
+        yet smooth. The page follows the finger, a little slower than the finger moves; after a flick it glides,
+        a hard flick is reined in smoothly to a calm pace, and it slows to a stop with no sudden halt. ── */
   const scrollPacing = (() => {
-    let active = false, frame = 0, target = 0, previous = 0;
-    let touchY = null, touchTime = 0, velocity = 0;
+    const WEIGHT = .82;      // page travel for each pixel of finger travel: the weighted feel
+    const GLIDE = 280;       // ms: how long a flick coasts on (the time constant of its slowing down)
+    const CRUISE = 1.3;      // px per ms: above this pace a flick is braked back, smoothly...
+    const BRAKE = 110;       // ms: ...this quickly, so even a hard flick carries on less than a screen
+    const TOP_SPEED = 5;     // px per ms: ignores the odd wild reading from the touchscreen
+    const SLOP = 4;          // px a finger may wobble during a tap before the page starts to follow
+    let active = false, frame = 0, mode = '', last = 0;   // mode: '' at rest, 'drag' under the finger, 'glide' after a flick
+    let pos = 0, speed = 0;
+    let startY = null, startPos = 0, fingerY = 0, dragging = false, trail = [], stoppedAt = -1e4;
     const maximum = () => Math.max(0, root.scrollHeight - innerHeight);
     const enabled = event => active && !busy && !reduced() &&
+      !(window.visualViewport && visualViewport.scale > 1.01) &&   // zoomed in: let the guest pan freely
       !document.querySelector('dialog[open]') &&
       !event.target?.closest?.('input, textarea, select, [contenteditable="true"]');
-    function animate(now) {
-      const dt = Math.min(32, previous ? now - previous : 16);
-      previous = now;
-      target = clamp(target, 0, maximum());
-      const distance = target - scrollY;
-      // Ease toward the destination, limiting speed rather than stopping at scenes.
-      const step = clamp(distance * (1 - Math.exp(-dt / 80)), -dt * 1.4, dt * 1.4);
-      window.scrollTo({top: Math.abs(distance) < .8 ? target : scrollY + step, behavior: 'instant'});
-      if (Math.abs(target - scrollY) > .8) frame = requestAnimationFrame(animate);
-      else { frame = 0; previous = 0; }
+    // the position is kept unrounded here, so slow movement stays even rather than stepping pixel by pixel
+    function write(y) {
+      pos = clamp(y, 0, maximum());
+      window.scrollTo({top: pos, behavior: 'instant'});
     }
-    function move(delta) {
-      if (!frame) target = scrollY;
-      // Avoid building up a long queue after a vigorous wheel or swipe gesture.
-      target = clamp(target + delta, Math.max(0, scrollY - innerHeight * .65), Math.min(maximum(), scrollY + innerHeight * .65));
-      if (!frame && Math.abs(target - scrollY) > .8) frame = requestAnimationFrame(animate);
+    function follow() {
+      const want = startPos + (startY - fingerY) * WEIGHT;
+      if (Math.abs(want - pos) > .01) write(want);
+      if (pos !== want) startPos += pos - want;   // held at the top or bottom: turning back moves the page at once
+    }
+    // One loop paints both the drag and the glide, once a frame, so the hand-over as the finger lifts is seamless.
+    function tick(now) {
+      const dt = last ? clamp(now - last, 1, 50) : 16.7;
+      last = now;
+      if (mode === 'drag') { follow(); frame = requestAnimationFrame(tick); return; }
+      const before = pos, dir = Math.sign(speed);
+      let pace = Math.abs(speed);
+      const room = dir > 0 ? maximum() - pos : pos;
+      if (pace > CRUISE ? CRUISE * GLIDE + (pace - CRUISE) * BRAKE > room : pace * GLIDE > room) {
+        // near the top or bottom of the page the glide slows sooner, so it comes to rest at the edge instead of hitting it
+        const tau = Math.max(30, room / pace), fade = Math.exp(-dt / tau);
+        write(pos + speed * tau * (1 - fade));
+        speed *= fade;
+      } else {
+        // coasting friction, plus a firmer brake on any pace above the cruise; small steps keep it exact at any frame rate
+        let y = pos;
+        for (let left = dt; left > 0; left -= 4) {
+          const h = Math.min(4, left);
+          const next = Math.max(0, pace - (pace / GLIDE + Math.max(0, pace - CRUISE) / BRAKE) * h);
+          y += dir * (pace + next) / 2 * h;
+          pace = next;
+        }
+        write(y);
+        speed = dir * pace;
+      }
+      // stops once it is moving less than a fifth of a pixel a frame
+      if (Math.abs(speed) > .012 && pos !== before) frame = requestAnimationFrame(tick);
+      else settle();
     }
     function settle() {
       cancelAnimationFrame(frame);
       frame = 0;
-      previous = 0;
-      target = scrollY;
+      mode = '';
+      speed = 0;
+      last = 0;
     }
     // Wheel and trackpad are left to the browser: it scrolls them off the main thread, frame-locked.
-    addEventListener('wheel', () => { if (frame) settle(); }, {passive: true});
+    addEventListener('wheel', () => { if (mode) settle(); }, {passive: true});
     addEventListener('touchstart', event => {
-      touchY = null;
-      if (!enabled(event) || event.touches.length !== 1) return;
+      startY = null;
+      if (!enabled(event) || event.touches.length !== 1) { settle(); return; }
+      // a touch during a glide catches the page where it is
+      if (mode === 'glide' && Math.abs(speed) > .08) stoppedAt = performance.now();
       settle();
-      touchY = event.touches[0].clientY;
-      touchTime = performance.now();
-      velocity = 0;
+      startY = fingerY = event.touches[0].clientY;
+      startPos = Math.abs(scrollY - pos) < 2 ? pos : scrollY;
+      dragging = false;
+      trail = [[performance.now(), startY]];
     }, {passive: true});
     addEventListener('touchmove', event => {
-      if (!enabled(event) || event.touches.length !== 1 || touchY === null) { touchY = null; settle(); return; }
-      const nextY = event.touches[0].clientY, now = performance.now();
-      const delta = (touchY - nextY) * .82;
+      if (startY === null || event.touches.length !== 1 || !enabled(event)) { startY = null; settle(); return; }
       event.preventDefault();
-      velocity = delta / Math.max(8, now - touchTime);
-      move(delta);
-      touchY = nextY;
-      touchTime = now;
+      const y = event.touches[0].clientY, now = performance.now();
+      if (!dragging && Math.abs(y - startY) < SLOP) return;
+      dragging = true;
+      fingerY = y;
+      trail.push([now, y]);
+      while (trail.length > 2 && now - trail[0][0] > 60) trail.shift();
+      mode = 'drag';
+      if (!frame) frame = requestAnimationFrame(tick);
     }, {passive: false});
     addEventListener('touchend', event => {
-      if (touchY !== null && enabled(event) && performance.now() - touchTime < 90) move(clamp(velocity * 90, -innerHeight * .22, innerHeight * .22));
-      touchY = null;
+      if (startY === null || !dragging || !enabled(event)) { startY = null; if (mode === 'drag') settle(); return; }
+      if (mode === 'drag') follow();   // the finger's last position, in case it has not been painted yet
+      startY = null;
+      const now = performance.now(), [t0, y0] = trail[0], [t1, y1] = trail[trail.length - 1];
+      // a finger that paused before lifting places the page; one still moving flicks it
+      const v = now - t1 > 80 || t1 - t0 < 8 ? 0 : (y0 - y1) / (t1 - t0) * WEIGHT;
+      speed = clamp(v, -TOP_SPEED, TOP_SPEED);
+      if (Math.abs(speed) < .05) { settle(); return; }
+      mode = 'glide';   // the loop carries straight on from the drag's last frame
+      if (!frame) { last = 0; frame = requestAnimationFrame(tick); }
     }, {passive: true});
-    addEventListener('touchcancel', () => { touchY = null; settle(); }, {passive: true});
+    addEventListener('touchcancel', () => { startY = null; settle(); }, {passive: true});
+    // A tap that only catches a gliding page should not also press whatever happens to be under the finger.
+    addEventListener('click', event => {
+      if (performance.now() - stoppedAt < 450 && !dragging) { event.preventDefault(); event.stopPropagation(); }
+      stoppedAt = -1e4;
+    }, true);
     // Scrollbar dragging and keyboard navigation stay directly under guest control.
     addEventListener('pointerdown', event => { if (event.pointerType !== 'touch') settle(); }, {passive: true});
     addEventListener('keydown', event => {
@@ -423,7 +474,7 @@
     reducedQuery.addEventListener('change', settle);
     return {
       start() { settle(); active = true; },
-      stop() { active = false; touchY = null; settle(); }
+      stop() { active = false; startY = null; settle(); }
     };
   })();
 
