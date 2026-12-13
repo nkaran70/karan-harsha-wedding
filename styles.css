@@ -414,3 +414,7 @@ img.art{filter:brightness(1.07) saturate(1.08)}
 @keyframes music-wave{0%,100%{opacity:.35}50%{opacity:1}}
 .page-hidden .music .wave{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.music.on .wave{animation:none}}
+
+/* ─── Entrance on phones: always the full width of the screen (no velvet slivers at the sides) ─── */
+@media (max-width:700px){.gate{width:100%}}
+.gate-white{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(120% 80% at 50% 28%,#fffdf9,#fbf4ea 70%,#f6ecdf)}

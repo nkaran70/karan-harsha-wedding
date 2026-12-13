@@ -106,51 +106,56 @@
   const L = {bg: G('.g-bg'), glow: G('.g-glow'), seal: G('.g-seal'), mono: G('.g-mono')};
   const OPEN_MS = 2800, LIFT_MS = 280;
   const lift = () => reduced() ? 0 : LIFT_MS;
-  const GW = 948, GH = 1684;
+  const GW = 926, GH = 1617, SX = 464, SY = 437;   // the entrance picture, and the seal's centre on it
+  const white = gateBox.appendChild(document.createElement('div'));
+  white.className = 'gate-white';
   // Every layer is cropped alike ("slice"); this maps a point of the picture to a layer's pixels.
   function gatePoint(x, y) {
     const W = gateBox.clientWidth, H = gateBox.clientHeight, k = Math.max(W / GW, H / GH);
     return `${((W - GW * k) / 2 + x * k).toFixed(1)}px ${((H - GH * k) / 2 + y * k).toFixed(1)}px`;
   }
-  // How far to zoom so the seal's white disc (radius 165 in the picture) covers the whole panel.
-  function zoomToCover() {
-    const W = gateBox.clientWidth, H = gateBox.clientHeight, k = Math.max(W / GW, H / GH);
-    const sx = (W - GW * k) / 2 + 474 * k, sy = (H - GH * k) / 2 + 452 * k;
-    const far = Math.max(Math.hypot(sx, sy), Math.hypot(W - sx, sy), Math.hypot(sx, H - sy), Math.hypot(W - sx, H - sy));
-    return far / (165 * k) * 1.08;
-  }
   function placeOrigins() {
-    const seal = gatePoint(474, 452);
+    const seal = gatePoint(SX, SY);
     [L.seal, L.glow, L.mono, L.bg].forEach(el => { el.style.transformOrigin = seal; });
   }
   placeOrigins();
   let anims = [];
 
-  // Tap: the seal gives a little pop, then the whole scene pushes in towards it; the HK artwork fades as we
-  // pass through, the seal's white fills the screen and melts away into the invitation, where the toran
-  // and strings drop in as before. Transform and opacity only.
+  // Tap: the seal gives a little pop, then the scene pushes in towards it while a soft white light rises;
+  // the HK artwork fades as we pass through, and the light melts away into the invitation, where the toran
+  // and strings drop in as before. The zoom stays modest (about 3x): phones handle it without tearing.
   function curtainAnims() {
-    const dur = reduced() ? 1 : OPEN_MS, Z = zoomToCover();
-    const pop = 'cubic-bezier(.2,.9,.3,1.25)', dive = 'cubic-bezier(.55,0,.85,.4)';
+    const dur = reduced() ? 1 : OPEN_MS;
+    const pop = 'cubic-bezier(.2,.9,.3,1.25)', dive = 'cubic-bezier(.5,0,.75,.45)';
     const o = {duration: dur, fill: 'both'};
+    const hold = (k, at) => [{transform: `scale(${k})`, offset: at}, {transform: `scale(${k})`}];
     return [
       L.mono.animate([
         {transform: 'none', opacity: 1, easing: pop}, {transform: 'scale(1.05)', opacity: 1, offset: .12, easing: dive},
-        {transform: `scale(${(Z * .55).toFixed(2)})`, opacity: 0, offset: .52}, {transform: `scale(${(Z * .55).toFixed(2)})`, opacity: 0}
+        {transform: 'scale(2.2)', opacity: 0, offset: .5}, {transform: 'scale(2.2)', opacity: 0}
       ], o),
-      L.seal.animate([
-        {transform: 'none', easing: pop}, {transform: 'scale(1.05)', offset: .12, easing: dive},
-        {transform: `scale(${Z.toFixed(2)})`, offset: .7}, {transform: `scale(${Z.toFixed(2)})`}
-      ], o),
+      L.seal.animate([{transform: 'none', easing: pop}, {transform: 'scale(1.05)', offset: .12, easing: dive}, ...hold(3.1, .64)], o),
+      L.bg.animate([{transform: 'none', easing: pop}, {transform: 'scale(1.02)', offset: .12, easing: dive}, ...hold(2.5, .64)], o),
       L.glow.animate([
         {opacity: .45, transform: 'scale(.85)'}, {opacity: 1, transform: 'scale(1.1)', offset: .12},
-        {opacity: 0, transform: `scale(${(Z * .6).toFixed(2)})`, offset: .55}, {opacity: 0, transform: `scale(${(Z * .6).toFixed(2)})`}
+        {opacity: 0, transform: 'scale(2.2)', offset: .55}, {opacity: 0, transform: 'scale(2.2)'}
       ], o),
-      L.bg.animate([
-        {transform: 'none', easing: pop}, {transform: 'scale(1.02)', offset: .12, easing: dive},
-        {transform: `scale(${(Z * .8).toFixed(2)})`, offset: .7}, {transform: `scale(${(Z * .8).toFixed(2)})`}
-      ], o),
+      white.animate([{opacity: 0}, {opacity: 0, offset: .26}, {opacity: 1, offset: .58, easing: 'ease-in'}, {opacity: 1}], o),
       doors.animate([{opacity: 1}, {opacity: 1, offset: .64}, {opacity: 0, offset: .93, easing: 'ease-out'}, {opacity: 0}], o)
+    ];
+  }
+  // Return: the entrance fades back in over the page from soft light, settling from a slight zoom.
+  const CLOSE_MS = 1500;
+  function returnAnims() {
+    const dur = reduced() ? 1 : CLOSE_MS, ease = 'cubic-bezier(.25,.6,.3,1)';
+    const o = {duration: dur, fill: 'both'};
+    return [
+      doors.animate([{opacity: 0}, {opacity: 1, offset: .38}, {opacity: 1}], o),
+      white.animate([{opacity: 1}, {opacity: 1, offset: .38}, {opacity: 0, offset: .9, easing: 'ease-out'}, {opacity: 0}], o),
+      L.bg.animate([{transform: 'scale(1.1)', easing: ease}, {transform: 'none'}], o),
+      L.seal.animate([{transform: 'scale(1.12)', easing: ease}, {transform: 'none'}], o),
+      L.mono.animate([{transform: 'scale(1.12)', opacity: 0, easing: ease}, {transform: 'scale(1.12)', opacity: 0, offset: .3}, {transform: 'none', opacity: 1}], o),
+      L.glow.animate([{opacity: 0}, {opacity: 0, offset: .5}, {opacity: .45}], o)
     ];
   }
   const stopCurtains = () => { anims.forEach(a => a.cancel()); anims = []; };
@@ -161,16 +166,16 @@
     resizeTimer = setTimeout(() => { if (!busy) placeOrigins(); }, 150);
   });
 
-  /* ── Music: a bansuri cover of "Perfect". It plays by itself where the browser allows; otherwise it begins with
-        the guest's first touch anywhere (phones and most browsers hold sound until then). The speaker mutes it
-        for the rest of the visit. ── */
+  /* ── Music: a bansuri cover of "Perfect". It tries to play as the page loads; where the browser holds sound
+        back (phones, Safari, most first visits), it starts on the guest's first touch, click or key press.
+        The icon follows what the audio is really doing; the speaker mutes it for the rest of the visit. ── */
   const music = (() => {
     const btn = $('#music');
     const audio = new Audio();
     audio.src = 'assets/music.m4a?v=1';
     audio.loop = true;
-    audio.preload = 'none';
-    let on = false, muted = false, fadeRaf = 0, trying = false;
+    audio.preload = 'none';   // fetched once the page has loaded (or at the first touch), never ahead of the entrance
+    let userMuted = false, rolling = false, lastT = -1, fadeRaf = 0, hiddenPause = false;
     const show = v => {
       btn.classList.toggle('on', v);
       btn.setAttribute('aria-pressed', String(v));
@@ -187,35 +192,38 @@
       };
       fadeRaf = requestAnimationFrame(step);
     }
-    function play() {
-      if (on || trying) return;
-      trying = true;
-      audio.volume = 0;
+    // A browser may report play() as started and still hold the sound back, so "playing" means the time is moving.
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.paused && audio.currentTime > lastT && lastT >= 0 && !rolling) { rolling = true; show(true); unlisten(); }
+      lastT = audio.currentTime;
+    });
+    audio.addEventListener('pause', () => { rolling = false; lastT = -1; if (!hiddenPause) show(false); if (!userMuted && !hiddenPause) listen(); });
+    function tryPlay() {
+      if (userMuted || (rolling && !audio.paused)) return;
+      if (audio.paused) { audio.volume = 0; fade(.75, 2400); }
       const p = audio.play();
-      const ok = () => { trying = false; on = true; show(true); fade(.75, 2400); unlisten(); };
-      const no = () => { trying = false; };
-      if (p && p.then) p.then(ok, no); else ok();
+      if (p && p.catch) p.catch(() => {});
     }
-    function stop() {
-      on = false; show(false);
-      fade(0, 450, () => { if (!on) audio.pause(); });
-    }
-    // The first touch, click or key anywhere is enough for the browser to allow sound.
-    const gestures = ['pointerup', 'touchend', 'click', 'keydown'];
-    const unlock = e => { if (!muted && !(e.target.closest && e.target.closest('#music'))) play(); };
-    const unlisten = () => gestures.forEach(g => document.removeEventListener(g, unlock, true));
-    gestures.forEach(g => document.addEventListener(g, unlock, true));
+    // Every touch, click or key press tries again until the music is really playing.
+    const gestures = ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'keydown'];
+    const onGesture = e => { if (!(e.target.closest && e.target.closest('#music'))) tryPlay(); };
+    let listening = false;
+    function listen() { if (listening) return; listening = true; gestures.forEach(g => document.addEventListener(g, onGesture, true)); }
+    function unlisten() { if (!listening) return; listening = false; gestures.forEach(g => document.removeEventListener(g, onGesture, true)); }
+    listen();
     btn.addEventListener('click', e => {
       e.stopPropagation();
-      if (on) { muted = true; stop(); } else { muted = false; play(); }
+      if (!audio.paused && rolling) { userMuted = true; unlisten(); fade(0, 450, () => audio.pause()); show(false); }
+      else { userMuted = false; tryPlay(); }
     });
-    // Try straight away once the entrance has loaded, where the browser permits sound without a touch.
-    if (document.readyState === 'complete') play(); else addEventListener('load', () => { if (!muted) play(); }, {once: true});
+    // Try as soon as the page (and its entrance picture) has loaded, where the browser permits sound without a touch.
+    if (document.readyState === 'complete') tryPlay(); else addEventListener('load', tryPlay, {once: true});
+    // Rest while the page is in the background; carry on when the guest returns.
     document.addEventListener('visibilitychange', () => {
-      if (!on) return;
-      if (document.hidden) audio.pause(); else audio.play().catch(() => {});
+      if (document.hidden) { if (!audio.paused) { hiddenPause = true; audio.pause(); } }
+      else if (hiddenPause) { hiddenPause = false; if (!userMuted) tryPlay(); }
     });
-    return {start() { if (!muted) play(); }};
+    return {start: tryPlay};
   })();
 
   /* ── Opening and closing ── */
@@ -256,28 +264,30 @@
     busy = true;
     showered.clear();
     scrollPacing.stop();
-    window.scrollTo({top: 0, behavior: reduced() ? 'auto' : 'smooth'});
+    stopCurtains();
+    doors.hidden = false;
+    doors.classList.remove('open');
+    placeOrigins();
+    anims = returnAnims();
+    setBars(true);
+    // once the entrance covers the page, go back to the top unseen and reset the invitation for its next opening
     later(() => {
       root.classList.add('locked');
+      const sb = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      root.style.scrollBehavior = sb;
+      invite.classList.remove('opened');
+      $$('.in').forEach(el => el.classList.remove('in'));
+      observeAll();
+    }, Math.round(CLOSE_MS * .4));
+    later(() => {
       stopCurtains();
-      doors.hidden = false;
-      placeOrigins();
-      anims = curtainAnims();
-      anims.forEach(a => { a.finish(); a.reverse(); });
-      void doors.offsetWidth;
-      doors.classList.remove('open');
-      setBars(true);
-      later(() => {
-        stopCurtains();
-        invite.classList.remove('opened');
-        $$('.in').forEach(el => el.classList.remove('in'));
-        observeAll();
-        opened = false;
-        busy = false;
-        $('#open-doors').focus({preventScroll: true});
-        live.textContent = 'The invitation is closed. Tap to open it again.';
-      }, OPEN_MS + 250);
-    }, window.scrollY > 40 && !reduced() ? 900 : 0);
+      opened = false;
+      busy = false;
+      $('#open-doors').focus({preventScroll: true});
+      live.textContent = 'The invitation is closed. Tap to open it again.';
+    }, CLOSE_MS + 120);
   }
 
   $('#open-doors').addEventListener('click', openDoors);

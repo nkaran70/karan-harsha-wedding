@@ -153,8 +153,8 @@ window.Art = (() => {
     <radialGradient id="g-wr" fx=".4" fy=".35"><stop offset="0" stop-color="#fffefa"/><stop offset=".6" stop-color="#f3ece0"/><stop offset="1" stop-color="#d6cab6"/></radialGradient>
     <radialGradient id="g-pr" fx=".4" fy=".35"><stop offset="0" stop-color="#fbe3e8"/><stop offset=".6" stop-color="#eeb6c3"/><stop offset="1" stop-color="#c77d92"/></radialGradient>
     <radialGradient id="g-glow" gradientUnits="userSpaceOnUse" cx="200" cy="236" r="130"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd58c" stop-opacity=".35"/><stop offset="1" stop-color="#ffd58c" stop-opacity="0"/></radialGradient>
-<radialGradient id="g-halo" gradientUnits="userSpaceOnUse" cx="474" cy="452" r="270"><stop offset="0" stop-color="#fbf3e8" stop-opacity=".9"/><stop offset=".64" stop-color="#fbf3e8" stop-opacity=".82"/><stop offset="1" stop-color="#fbf3e8" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g-glow-p" gradientUnits="userSpaceOnUse" cx="474" cy="452" r="270"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd58c" stop-opacity=".35"/><stop offset="1" stop-color="#ffd58c" stop-opacity="0"/></radialGradient>
+<radialGradient id="g-halo" gradientUnits="userSpaceOnUse" cx="464" cy="437" r="270"><stop offset="0" stop-color="#fbf3e8" stop-opacity=".9"/><stop offset=".64" stop-color="#fbf3e8" stop-opacity=".82"/><stop offset="1" stop-color="#fbf3e8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-glow-p" gradientUnits="userSpaceOnUse" cx="464" cy="437" r="270"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd58c" stop-opacity=".35"/><stop offset="1" stop-color="#ffd58c" stop-opacity="0"/></radialGradient>
         <clipPath id="g-clip-l"><rect x="-50" y="-50" width="250" height="960"/></clipPath>
     <clipPath id="g-clip-r"><rect x="200" y="-50" width="250" height="960"/></clipPath>
     ${linear('v-flame', [[0, '#ee7f14'], [.5, '#ffc446'], [1, '#fff2b4']], 0, 1)}
@@ -974,13 +974,13 @@ window.Art = (() => {
 
   /* The entrance in use: a painted arch-and-pavilion scene (assets/entrance.webp, by a friend of the couple), with
      the couple's own wedding illustration walking up into the pavilion, and the HK seal where the monogram sits. */
-  const PV = '0 0 948 1684';
+  const PV = '0 0 926 1617';
   const player = (cls, body) => `<svg class="gate-svg ${cls}" viewBox="${PV}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${body}</svg>`;
   function gateScene() {
-    return player('g-bg', `<image href="assets/entrance.webp?v=4" width="948" height="1684"/>`);
+    return player('g-bg', `<image href="assets/entrance.webp?v=5" width="926" height="1617"/>`);
   }
   function gateSealOver() {
-    const cx = 474, cy = 452, R = 165;
+    const cx = 464, cy = 437, R = 165;
     // a soft ivory halo, so the seal sits in light rather than on a patch of pattern
     let s = `<circle cx="${cx}" cy="${cy}" r="270" fill="url(#g-halo)"/>`;
     s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#c9a050" stroke-width="3.2"/><circle cx="${cx}" cy="${cy}" r="${R + 10}" fill="none" stroke="#d8b261" stroke-width="3.4"/>`;
@@ -1007,8 +1007,8 @@ window.Art = (() => {
     s += crescent(-128, -52) + crescent(52, 128);   // mirror images: centred above and below the seal
     return player('g-seal', s);
   }
-  const gateGlowOver = () => player('g-glow', `<circle cx="474" cy="452" r="270" fill="url(#g-glow-p)"/>`);
-  const gateMono = () => player('g-mono', `<image href="assets/seal-gold.png?v=56" x="325.5" y="297.5" width="297" height="309"/>`);
+  const gateGlowOver = () => player('g-glow', `<circle cx="464" cy="437" r="270" fill="url(#g-glow-p)"/>`);
+  const gateMono = () => player('g-mono', `<image href="assets/seal-gold.png?v=56" x="315.5" y="282.5" width="297" height="309"/>`);
   const gate = () => [gateScene(), gateGlowOver(), gateSealOver(), gateMono()];
 
   return {gate, gateDrawn, sceneBaraatScene, sceneHaldiCouple, sceneSangeetCouple, sceneMuhuratCouple, sceneHaldi, sceneSangeet, sceneBaraat, sceneMuhurat, garland, diya, defs, thoranam, haar, crest, divider, corner, temple, camel, dunes, muggulu, vine, floralArch, jharokha, curtain, necklace, medallionRing, monogram, iconHaldi, iconSitar, iconChhatri, iconKalash, lotus, giftFrame};
